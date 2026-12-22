@@ -642,63 +642,77 @@ div[id="keahlian"] {
   box-shadow: var(--shadow-showcase);
 }
 
-.showcase-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 22px);
-}
-
-.showcase-slot {
+/* 3D Coverflow Carousel */
+.showcase-coverflow {
   position: relative;
+  perspective: 1400px;
+  padding: 14px 0 10px;
+}
+
+.showcase-track {
+  position: relative;
+  width: min(48%, 520px);
   aspect-ratio: 16 / 10;
-  border-radius: var(--radius-md);
-  background-color: var(--surface-dark-slot);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  overflow: hidden;
-  padding: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform var(--t-med), border-color var(--t-med);
+  margin-inline: auto;
+  transform-style: preserve-3d;
 }
 
-.showcase-slot:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.34);
-}
-
-.showcase-slot img {
+.showcase-card {
   position: absolute;
   inset: 0;
+  padding: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: var(--surface-dark-slot);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.38);
+  transition:
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s var(--ease),
+    filter 0.45s var(--ease),
+    border-color 0.3s var(--ease),
+    box-shadow 0.45s var(--ease);
+  will-change: transform, opacity;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.showcase-card img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
+  user-select: none;
 }
 
-.showcase-slot .placeholder-overlay {
-  border-color: rgba(255, 255, 255, 0.28);
-  border-radius: 10px;
-  padding: 12px;
-  gap: 6px;
-  color: var(--text-on-dark-soft);
+/* 0 = depan (tengah), 1 = kiri, 2 = kanan */
+.showcase-card[data-pos="0"] {
+  z-index: 3;
+  transform: translate3d(0, 0, 60px) rotateY(0deg) scale(1);
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
 }
 
-.showcase-slot-index {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 0.875rem;
-  color: var(--text-on-dark-muted);
+.showcase-card[data-pos="1"] {
+  z-index: 2;
+  transform: translate3d(-52%, 0, -30px) rotateY(32deg) scale(0.84);
+  opacity: 0.7;
+  filter: brightness(0.68);
 }
 
-.showcase-slot .placeholder-label {
-  color: #FFFFFF;
-  font-size: 0.78125rem;
-  font-weight: 500;
+.showcase-card[data-pos="2"] {
+  z-index: 2;
+  transform: translate3d(52%, 0, -30px) rotateY(-32deg) scale(0.84);
+  opacity: 0.7;
+  filter: brightness(0.68);
 }
 
-.showcase-slot .placeholder-hint {
-  color: var(--text-on-dark-muted);
-  font-size: 0.7rem;
+.showcase-card[data-pos="1"]:hover,
+.showcase-card[data-pos="2"]:hover {
+  opacity: 0.96;
+  filter: brightness(0.92);
+  border-color: rgba(255, 255, 255, 0.42);
 }
 
 .showcase-footer {
@@ -1926,9 +1940,20 @@ dialog.project-dialog::backdrop {
     padding: 28px 32px 28px 26px;
   }
 
-  .showcase-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
+  .showcase-coverflow {
+    padding: 10px 0 6px;
+  }
+
+  .showcase-track {
+    width: 58%;
+  }
+
+  .showcase-card[data-pos="1"] {
+    transform: translate3d(-48%, 0, -24px) rotateY(24deg) scale(0.82);
+  }
+
+  .showcase-card[data-pos="2"] {
+    transform: translate3d(48%, 0, -24px) rotateY(-24deg) scale(0.82);
   }
 
   .showcase-footer {

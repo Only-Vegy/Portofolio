@@ -608,7 +608,54 @@
   }
 
   // -----------------------------------------------------------------------
-  // 10. LIGHTWEIGHT REVEAL (Never leaves jumped-over elements hidden)
+  // 10. SHOWCASE 3D COVERFLOW — highlight utama bertumpuk dalam 3D
+  // -----------------------------------------------------------------------
+  const showcaseCoverflow = document.getElementById('showcase-coverflow');
+  const showcaseCards = Array.from(document.querySelectorAll('.showcase-card'));
+
+  if (showcaseCoverflow && showcaseCards.length) {
+    const totalSlides = showcaseCards.length;
+    let activeSlide = 0;
+
+    function setShowcaseSlide(index) {
+      activeSlide = (index + totalSlides) % totalSlides;
+      showcaseCards.forEach((card) => {
+        const slide = Number(card.dataset.slide);
+        const offset = (slide - activeSlide + totalSlides) % totalSlides;
+        // 0 = depan/tengah, 1 = kartu di kanan, 2 = kartu di kiri
+        const pos = offset === 0 ? 0 : offset === 1 ? 2 : 1;
+        card.dataset.pos = String(pos);
+        if (pos === 0) {
+          card.setAttribute('aria-current', 'true');
+        } else {
+          card.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    // Klik kartu samping = kartu itu maju ke tengah; klik kartu tengah = lanjut berikutnya
+    showcaseCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const slide = Number(card.dataset.slide);
+        setShowcaseSlide(slide === activeSlide ? activeSlide + 1 : slide);
+      });
+    });
+
+    showcaseCoverflow.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setShowcaseSlide(activeSlide - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        setShowcaseSlide(activeSlide + 1);
+      }
+    });
+
+    setShowcaseSlide(0);
+  }
+
+  // -----------------------------------------------------------------------
+  // 11. LIGHTWEIGHT REVEAL (Never leaves jumped-over elements hidden)
   // -----------------------------------------------------------------------
   const revealItems = Array.from(document.querySelectorAll('.reveal'));
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
