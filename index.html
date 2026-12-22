@@ -19,7 +19,8 @@
      - Jika `repoUrl` diisi, tombol tautan di modal otomatis aktif.
 
   3. GAMBAR LAIN (HERO & SHOWCASE):
-     - Foto profil  : assets/img/midnight.jpeg         (rasio 4:5)
+     - Foto profil  : assets/img/midnight.jpeg, assets/img/saya_hmti.jpeg, assets/img/profil-3.jpeg
+                      (deck 3 kartu di hero; kartu yang gambarnya gagal dimuat otomatis disembunyikan)
      - Showcase 01  : assets/img/highlight-hmpwk.jpeg   (rasio 16:10)
      - Showcase 02  : assets/img/highlight-sipencak.jpeg
      - Showcase 03  : assets/img/highlight-citra.jpeg
@@ -136,11 +137,22 @@
             </div>
           </div>
 
-          <!-- Right Column: 4:5 Monochrome Portrait Placeholder -->
+          <!-- Right Column: Deck 3 Foto Profil (klik untuk ganti kartu + tilt 3D) -->
           <div class="hero-portrait-wrap">
-            <div class="portrait-frame">
-              <img src="assets/img/midnight.jpeg" alt="Foto Saya">
+            <div class="portrait-stage" id="portrait-stage">
+              <button type="button" class="portrait-deck" id="portrait-deck" aria-label="Ganti foto profil">
+                <span class="portrait-card" data-pos="0">
+                  <img src="assets/img/midnight.jpeg" alt="Foto profil 1" draggable="false">
+                </span>
+                <span class="portrait-card" data-pos="1">
+                  <img src="assets/img/saya_hmti.jpeg" alt="Foto profil 2" draggable="false">
+                </span>
+                <span class="portrait-card" data-pos="2">
+                  <img src="assets/img/profil-3.jpeg" alt="Foto profil 3" draggable="false">
+                </span>
+              </button>
             </div>
+            <p class="portrait-hint">Klik kartu untuk ganti foto</p>
           </div>
         </div>
 
@@ -332,7 +344,7 @@
                 <span class="project-number">01</span>
               </div>
               <h3 class="project-title">Sistem Informasi HMPWK UBB (<code>hmpwk-system</code>)</h3>
-              <p class="project-desc">Aplikasi web modular untuk digitalisasi administrasi dan publikasi Himpunan Mahasiswa Perencanaan Wilayah dan Kota Universitas Bangka Belitung dengan 4 hak akses (Non-Anggota, Anggota, Sekretaris, dan Kominfo/Pupdok). Melakukan deployment ke Linux VPS (Ubuntu 24.04) dengan Nginx, PHP 8.3-FPM, MySQL, UFW firewall, serta pengelolaan domain via SSH &amp; cPanel.</p>
+              <p class="project-desc">Website digitalisasi administrasi dan publikasi Himpunan Mahasiswa Perencanaan Wilayah dan Kota Universitas Bangka Belitung</p>
               <p class="project-stack-label">Tech Stack</p>
               <ul class="tag-row">
                 <li class="mini-tag">PHP Native</li>
@@ -703,7 +715,7 @@
     <section class="contact-band" id="kontak">
       <div class="container">
         <div class="contact-card reveal">
-          <span class="section-index">03 — Kontak</span>
+          <span class="section-index">Kontak</span>
           <h2 class="contact-title">Mari Terhubung</h2>
           <p class="contact-subtitle">
             Terbuka untuk diskusi proyek pengembangan perangkat lunak, kolaborasi UI/UX, peluang magang, maupun pengujian kualitas (QC).
@@ -763,8 +775,8 @@
         </div>
 
         <footer class="site-footer">
-          <p class="footer-signoff">Terima kasih — Vegy Membalong</p>
-          <p>&copy; 2026 Vegy Membalong. Seluruh hak cipta dilindungi.</p>
+          <p class="footer-signoff">Terima kasih — Vegy</p>
+          <p>&copy; 2026 Vegy. Seluruh hak cipta dilindungi.</p>
         </footer>
       </div>
     </section>

@@ -545,7 +545,70 @@
   }
 
   // -----------------------------------------------------------------------
-  // 9. LIGHTWEIGHT REVEAL (Never leaves jumped-over elements hidden)
+  // 9. HERO PORTRAIT DECK — klik ganti kartu depan, tilt 3D ikut kursor
+  // -----------------------------------------------------------------------
+  const portraitStage = document.getElementById('portrait-stage');
+  const portraitDeck = document.getElementById('portrait-deck');
+
+  if (portraitStage && portraitDeck) {
+    const portraitCards = Array.from(portraitDeck.querySelectorAll('.portrait-card'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canTilt = !reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    function layoutPortraitDeck() {
+      const active = portraitCards.filter((card) => !card.classList.contains('is-hidden'));
+      active.forEach((card, i) => {
+        card.dataset.pos = String(i);
+      });
+    }
+
+    // Kartu yang gambarnya gagal dimuat (mis. foto ke-3 belum ada) disembunyikan
+    portraitCards.forEach((card) => {
+      const img = card.querySelector('img');
+      if (!img) {
+        card.classList.add('is-hidden');
+        return;
+      }
+      const hideCard = () => {
+        card.classList.add('is-hidden');
+        layoutPortraitDeck();
+      };
+      img.addEventListener('error', hideCard);
+      if (img.complete && img.naturalWidth === 0) hideCard();
+    });
+    layoutPortraitDeck();
+
+    // Klik / Enter / Space: kartu belakang maju ke depan, kartu depan ke belakang
+    portraitDeck.addEventListener('click', () => {
+      const active = portraitCards.filter((card) => !card.classList.contains('is-hidden'));
+      if (active.length < 2) return;
+      active.forEach((card) => {
+        const pos = Number(card.dataset.pos) || 0;
+        card.dataset.pos = String((pos - 1 + active.length) % active.length);
+      });
+    });
+
+    if (canTilt) {
+      portraitStage.addEventListener('pointermove', (event) => {
+        const rect = portraitStage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = (event.clientX - rect.left) / rect.width - 0.5; // -0.5 .. 0.5
+        const ny = (event.clientY - rect.top) / rect.height - 0.5;
+        portraitDeck.classList.add('is-tilting');
+        portraitDeck.style.setProperty('--tilt-x', (nx * 2).toFixed(3));
+        portraitDeck.style.setProperty('--tilt-y', (ny * 2).toFixed(3));
+      });
+
+      portraitStage.addEventListener('pointerleave', () => {
+        portraitDeck.classList.remove('is-tilting');
+        portraitDeck.style.setProperty('--tilt-x', '0');
+        portraitDeck.style.setProperty('--tilt-y', '0');
+      });
+    }
+  }
+
+  // -----------------------------------------------------------------------
+  // 10. LIGHTWEIGHT REVEAL (Never leaves jumped-over elements hidden)
   // -----------------------------------------------------------------------
   const revealItems = Array.from(document.querySelectorAll('.reveal'));
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
