@@ -7,10 +7,11 @@
   1. GANTI GAMBAR PROYEK (CARD & MODAL DETAIL):
      - Simpan gambar di folder `assets/img/` (rasio disarankan 16:10, mis. 1280×800 px).
      - Buka `assets/js/script.js`, cari `const PROJECTS = {`.
-     - Isi field `image` pada proyek terkait dengan path gambar, contoh:
-         image: 'assets/img/proyek-04-inventaris.jpeg',
-       Gambar yang sama otomatis dipakai untuk card proyek dan preview modal "Lihat Detail".
-     - Biarkan `image: null` jika gambar belum tersedia (tampilan placeholder tetap muncul).
+     - Isi field `images` pada proyek terkait dengan array 1–5 path gambar, contoh:
+         images: ['assets/img/proyek-04-inventaris-1.jpeg', 'assets/img/proyek-04-inventaris-2.jpeg'],
+       Gambar pertama dipakai untuk card proyek; semua gambar tampil bertumpuk di
+       preview modal "Lihat Detail" dan bisa diklik untuk memutar kartu ke belakang.
+     - Biarkan `images: []` jika gambar belum tersedia (tampilan placeholder tetap muncul).
      - Field `imageHint` hanya teks saran yang tampil saat gambar belum diisi.
 
   2. DATA DETAIL PROYEK (MODAL POPUP):
@@ -334,7 +335,7 @@
                   </div>
                 </div>
               </div>
-              <!-- Gambar diisi otomatis dari PROJECTS[id].image di assets/js/script.js -->
+              <!-- Gambar diisi otomatis dari PROJECTS[id].images[0] di assets/js/script.js -->
               <div class="placeholder-overlay">
                 <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
                 <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (hmpwk-system)</p>
@@ -803,7 +804,7 @@
 
     <div class="dialog-scroll">
       <div class="dialog-preview" id="dialog-preview">
-        <!-- Preview diisi otomatis oleh script.js dari PROJECTS[id].image -->
+        <!-- Preview diisi otomatis oleh script.js dari PROJECTS[id].images (maks. 5) -->
         <span class="placeholder-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="16" rx="2"></rect>

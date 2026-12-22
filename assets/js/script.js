@@ -6,8 +6,9 @@
 
   // -----------------------------------------------------------------------
   // 1. DATA PROYEK
-  //    - image    : path gambar di assets/img/ (dipakai untuk card proyek DAN
-  //                 preview modal "Lihat Detail"). Isi null jika belum ada gambar.
+  //    - images   : array 1–5 path gambar di assets/img/. Gambar pertama dipakai
+  //                 untuk card proyek; semua gambar tampil sebagai stack yang bisa
+  //                 diklik di preview modal "Lihat Detail". Array kosong [] = placeholder.
   //    - role, year, impact, repoUrl, repoLabel : data detail di modal.
   // -----------------------------------------------------------------------
   const PROJECTS = {
@@ -21,8 +22,8 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      image: 'assets/img/highlight-hmpwk.jpeg',
-      imageHint: 'Isi PROJECTS[\'01\'].image, mis. assets/img/proyek-01-hmpwk.jpeg (1280×800 px)',
+      images: ['assets/img/highlight-hmpwk.jpeg', 'assets/img/highlight-hmpwk.jpeg'],
+      imageHint: 'PROJECTS[\'01\'].images (1–5 gambar), mis. assets/img/proyek-01-hmpwk.jpeg (1280×800 px)',
       repoUrl: 'https://github.com/Only-Vegy/hmpwk-system.git',
       repoLabel: 'Buka GitHub ↗'
     },
@@ -36,8 +37,8 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      image: 'assets/img/highlight-sipencak.jpeg',
-      imageHint: 'Isi PROJECTS[\'02\'].image, mis. assets/img/proyek-02-sipencak.jpeg (1280×800 px)',
+      images: ['assets/img/highlight-sipencak.jpeg'],
+      imageHint: 'Isi PROJECTS[\'02\'].images (1–5 gambar), mis. assets/img/proyek-02-sipencak.jpeg (1280×800 px)',
       repoUrl: null,
       repoLabel: '[GANTI: URL Repositori / Demo]'
     },
@@ -51,8 +52,8 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      image: 'assets/img/highlight-citra.jpeg',
-      imageHint: 'Isi PROJECTS[\'03\'].image, mis. assets/img/proyek-03-citra.jpeg (1280×800 px)',
+      images: ['assets/img/highlight-citra.jpeg'],
+      imageHint: 'Isi PROJECTS[\'03\'].images (1–5 gambar), mis. assets/img/proyek-03-citra.jpeg (1280×800 px)',
       repoUrl: null,
       repoLabel: '[GANTI: URL Repositori / Demo]'
     },
@@ -66,8 +67,8 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      image: null, // isi path mis. 'assets/img/proyek-04-inventaris.jpg'
-      imageHint: 'Isi PROJECTS[\'04\'].image, mis. assets/img/proyek-04-inventaris.jpg (1280×800 px)',
+      images: [], // isi 1–5 path, mis. ['assets/img/proyek-04-inventaris.jpg']
+      imageHint: 'Isi PROJECTS[\'04\'].images (1–5 gambar), mis. assets/img/proyek-04-inventaris.jpg (1280×800 px)',
       repoUrl: null,
       repoLabel: '[GANTI: URL Repositori / Demo]'
     },
@@ -81,8 +82,8 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      image: null, // isi path mis. 'assets/img/proyek-05-kimiasik.jpg'
-      imageHint: 'Isi PROJECTS[\'05\'].image, mis. assets/img/proyek-05-kimiasik.jpg (1280×800 px)',
+      images: [], // isi 1–5 path, mis. ['assets/img/proyek-05-kimiasik.jpg']
+      imageHint: 'Isi PROJECTS[\'05\'].images (1–5 gambar), mis. assets/img/proyek-05-kimiasik.jpg (1280×800 px)',
       repoUrl: null,
       repoLabel: '[GANTI: URL Demo / Repositori]'
     },
@@ -96,8 +97,8 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      image: null, // isi path mis. 'assets/img/proyek-06-uiux-hmpwk.jpg'
-      imageHint: 'Isi PROJECTS[\'06\'].image, mis. assets/img/proyek-06-uiux-hmpwk.jpg (1280×800 px)',
+      images: [], // isi 1–5 path, mis. ['assets/img/proyek-06-uiux-hmpwk.jpg']
+      imageHint: 'Isi PROJECTS[\'06\'].images (1–5 gambar), mis. assets/img/proyek-06-uiux-hmpwk.jpg (1280×800 px)',
       repoUrl: null,
       repoLabel: '[GANTI: URL Prototipe Figma]'
     },
@@ -111,8 +112,8 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      image: null, // isi path mis. 'assets/img/proyek-07-mygriya.jpg'
-      imageHint: 'Isi PROJECTS[\'07\'].image, mis. assets/img/proyek-07-mygriya.jpg (1280×800 px)',
+      images: [], // isi 1–5 path, mis. ['assets/img/proyek-07-mygriya.jpg']
+      imageHint: 'Isi PROJECTS[\'07\'].images (1–5 gambar), mis. assets/img/proyek-07-mygriya.jpg (1280×800 px)',
       repoUrl: null,
       repoLabel: '[GANTI: URL Prototipe Figma]'
     },
@@ -126,20 +127,20 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      image: null, // isi path mis. 'assets/img/proyek-08-qc-hmpwk.jpg'
-      imageHint: 'Isi PROJECTS[\'08\'].image, mis. assets/img/proyek-08-qc-hmpwk.jpg (1280×800 px)',
+      images: [], // isi 1–5 path, mis. ['assets/img/proyek-08-qc-hmpwk.jpg']
+      imageHint: 'Isi PROJECTS[\'08\'].images (1–5 gambar), mis. assets/img/proyek-08-qc-hmpwk.jpg (1280×800 px)',
       repoUrl: null,
       repoLabel: '[GANTI: URL Dokumen Laporan QC]'
     }
   };
 
   // -----------------------------------------------------------------------
-  // 1b. GAMBAR PROYEK — satu sumber dari PROJECTS[id].image
-  //     Gambar yang sama dipakai untuk card proyek dan preview modal detail.
+  // 1b. GAMBAR PROYEK — satu sumber dari PROJECTS[id].images (1–5 gambar)
+  //     images[0] dipakai untuk cover card; semua gambar untuk stack modal detail.
   // -----------------------------------------------------------------------
-  function createProjectImage(data) {
+  function createProjectImage(data, src) {
     const img = document.createElement('img');
-    img.src = data.image;
+    img.src = src;
     img.alt = `Pratinjau proyek ${data.title}`;
     img.decoding = 'async';
     return img;
@@ -148,9 +149,10 @@
   document.querySelectorAll('.project-card[data-project-id]').forEach((card) => {
     const data = PROJECTS[card.dataset.projectId];
     const frame = card.querySelector('.mockup-frame');
-    if (!data || !data.image || !frame) return;
+    const cover = data && Array.isArray(data.images) ? data.images[0] : null;
+    if (!cover || !frame) return;
 
-    const img = createProjectImage(data);
+    const img = createProjectImage(data, cover);
     img.loading = 'lazy';
     // Placeholder/wireframe tetap tampil sampai gambar berhasil dimuat
     img.addEventListener('load', () => frame.classList.add('has-image'));
@@ -401,16 +403,72 @@
     dialogPreview.append(icon, label, hint);
   }
 
+  function syncDialogDeck(deck, data) {
+    if (!dialogPreview || !deck.isConnected) return;
+
+    const cards = Array.from(deck.querySelectorAll('.dialog-deck-card'));
+    cards.forEach((card, i) => {
+      card.dataset.pos = String(i);
+    });
+
+    if (!cards.length) {
+      dialogPreview.style.removeProperty('--stack-depth');
+      renderDialogPlaceholder(data.imageHint);
+      return;
+    }
+
+    dialogPreview.classList.add('has-image');
+    dialogPreview.style.setProperty('--stack-depth', String(cards.length - 1));
+    deck.classList.toggle('is-single', cards.length < 2);
+    deck.setAttribute(
+      'aria-label',
+      cards.length > 1
+        ? `Klik untuk ganti gambar proyek (${cards.length} gambar)`
+        : `Gambar proyek ${data.title}`
+    );
+  }
+
   function renderDialogPreview(data) {
     if (!dialogPreview) return;
-    renderDialogPlaceholder(data.imageHint);
-    if (!data.image) return;
+    const images = Array.isArray(data.images) ? data.images.slice(0, 5) : [];
+    dialogPreview.style.removeProperty('--stack-depth');
+    if (!images.length) {
+      renderDialogPlaceholder(data.imageHint);
+      return;
+    }
 
-    const img = createProjectImage(data);
-    // Jika file gambar gagal dimuat, placeholder tetap tampil
-    img.addEventListener('load', () => dialogPreview.classList.add('has-image'));
-    img.addEventListener('error', () => img.remove());
-    dialogPreview.appendChild(img);
+    dialogPreview.classList.remove('has-image');
+    dialogPreview.innerHTML = '';
+
+    const deck = document.createElement('button');
+    deck.type = 'button';
+    deck.className = 'dialog-deck';
+    dialogPreview.appendChild(deck);
+
+    images.forEach((src, index) => {
+      const cardEl = document.createElement('span');
+      cardEl.className = 'dialog-deck-card';
+      const img = createProjectImage(data, src);
+      img.alt = `Gambar ${index + 1} dari ${images.length} — ${data.title}`;
+      img.addEventListener('error', () => {
+        cardEl.remove();
+        syncDialogDeck(deck, data);
+      });
+      cardEl.appendChild(img);
+      deck.appendChild(cardEl);
+    });
+
+    // Klik area kartu: kartu depan pindah ke belakang, kartu belakang maju ke depan
+    deck.addEventListener('click', () => {
+      const cards = Array.from(deck.querySelectorAll('.dialog-deck-card'));
+      if (cards.length < 2) return;
+      cards.forEach((card) => {
+        const pos = Number(card.dataset.pos) || 0;
+        card.dataset.pos = String((pos - 1 + cards.length) % cards.length);
+      });
+    });
+
+    syncDialogDeck(deck, data);
   }
 
   function openProjectModal(projectId, triggerBtn) {

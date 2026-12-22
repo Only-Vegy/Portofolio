@@ -1710,12 +1710,17 @@ dialog.project-dialog::backdrop {
 }
 
 .dialog-preview.has-image {
+  --stack-depth: 0;
   aspect-ratio: auto;
   min-height: 0;
   max-height: none;
+  overflow: visible;
   border: none;
-  padding: 0;
+  background-color: transparent;
+  padding: calc(var(--stack-depth) * 12px) calc(var(--stack-depth) * 12px) 0 0;
+  display: block;
   gap: 0;
+  text-align: left;
 }
 
 .dialog-preview.has-image .placeholder-icon,
@@ -1724,13 +1729,68 @@ dialog.project-dialog::backdrop {
   display: none;
 }
 
-.dialog-preview img {
+.dialog-deck {
+  position: relative;
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 60vh;
-  object-fit: contain;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dialog-deck.is-single {
+  cursor: default;
+}
+
+.dialog-deck-card {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
   background-color: var(--bg-mockup);
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(20, 20, 20, 0.14);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s var(--ease);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.dialog-deck-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Kartu depan di posisi 0; kartu belakang bergeser tanpa rotasi & ukuran tetap sama */
+.dialog-deck-card[data-pos="0"] {
+  z-index: 5;
+  transform: translate(0, 0);
+  box-shadow: 0 16px 34px rgba(20, 20, 20, 0.2);
+}
+
+.dialog-deck-card[data-pos="1"] {
+  z-index: 4;
+  transform: translate(12px, -12px);
+}
+
+.dialog-deck-card[data-pos="2"] {
+  z-index: 3;
+  transform: translate(24px, -24px);
+}
+
+.dialog-deck-card[data-pos="3"] {
+  z-index: 2;
+  transform: translate(36px, -36px);
+}
+
+.dialog-deck-card[data-pos="4"] {
+  z-index: 1;
+  transform: translate(48px, -48px);
 }
 
 .dialog-title {
