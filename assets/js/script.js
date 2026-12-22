@@ -5,7 +5,10 @@
   document.documentElement.classList.add('js-ready');
 
   // -----------------------------------------------------------------------
-  // 1. DATA PROYEK (Verbatims sesuai brief — edit role/year/impact/repoUrl)
+  // 1. DATA PROYEK
+  //    - image    : path gambar di assets/img/ (dipakai untuk card proyek DAN
+  //                 preview modal "Lihat Detail"). Isi null jika belum ada gambar.
+  //    - role, year, impact, repoUrl, repoLabel : data detail di modal.
   // -----------------------------------------------------------------------
   const PROJECTS = {
     '01': {
@@ -18,7 +21,8 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      imageHint: 'Saran file: assets/proyek-01-hmpwk.jpg (1280×800 px)',
+      image: 'assets/img/highlight-hmpwk.jpeg',
+      imageHint: 'Isi PROJECTS[\'01\'].image, mis. assets/img/proyek-01-hmpwk.jpeg (1280×800 px)',
       repoUrl: 'https://github.com/Only-Vegy/hmpwk-system.git',
       repoLabel: 'Buka GitHub ↗'
     },
@@ -32,7 +36,8 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      imageHint: 'Saran file: assets/proyek-02-sipencak.jpg (1280×800 px)',
+      image: 'assets/img/highlight-sipencak.jpeg',
+      imageHint: 'Isi PROJECTS[\'02\'].image, mis. assets/img/proyek-02-sipencak.jpeg (1280×800 px)',
       repoUrl: null,
       repoLabel: '[GANTI: URL Repositori / Demo]'
     },
@@ -46,7 +51,8 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      imageHint: 'Saran file: assets/proyek-03-citra.jpg (1280×800 px)',
+      image: 'assets/img/highlight-citra.jpeg',
+      imageHint: 'Isi PROJECTS[\'03\'].image, mis. assets/img/proyek-03-citra.jpeg (1280×800 px)',
       repoUrl: null,
       repoLabel: '[GANTI: URL Repositori / Demo]'
     },
@@ -60,7 +66,8 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      imageHint: 'Saran file: assets/proyek-04-inventaris.jpg (1280×800 px)',
+      image: null, // isi path mis. 'assets/img/proyek-04-inventaris.jpg'
+      imageHint: 'Isi PROJECTS[\'04\'].image, mis. assets/img/proyek-04-inventaris.jpg (1280×800 px)',
       repoUrl: null,
       repoLabel: '[GANTI: URL Repositori / Demo]'
     },
@@ -74,7 +81,8 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      imageHint: 'Saran file: assets/proyek-05-kimiasik.jpg (1280×800 px)',
+      image: null, // isi path mis. 'assets/img/proyek-05-kimiasik.jpg'
+      imageHint: 'Isi PROJECTS[\'05\'].image, mis. assets/img/proyek-05-kimiasik.jpg (1280×800 px)',
       repoUrl: null,
       repoLabel: '[GANTI: URL Demo / Repositori]'
     },
@@ -88,7 +96,8 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      imageHint: 'Saran file: assets/proyek-06-uiux-hmpwk.jpg (1280×800 px)',
+      image: null, // isi path mis. 'assets/img/proyek-06-uiux-hmpwk.jpg'
+      imageHint: 'Isi PROJECTS[\'06\'].image, mis. assets/img/proyek-06-uiux-hmpwk.jpg (1280×800 px)',
       repoUrl: null,
       repoLabel: '[GANTI: URL Prototipe Figma]'
     },
@@ -102,7 +111,8 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      imageHint: 'Saran file: assets/proyek-07-mygriya.jpg (1280×800 px)',
+      image: null, // isi path mis. 'assets/img/proyek-07-mygriya.jpg'
+      imageHint: 'Isi PROJECTS[\'07\'].image, mis. assets/img/proyek-07-mygriya.jpg (1280×800 px)',
       repoUrl: null,
       repoLabel: '[GANTI: URL Prototipe Figma]'
     },
@@ -116,11 +126,37 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      imageHint: 'Saran file: assets/proyek-08-qc-hmpwk.jpg (1280×800 px)',
+      image: null, // isi path mis. 'assets/img/proyek-08-qc-hmpwk.jpg'
+      imageHint: 'Isi PROJECTS[\'08\'].image, mis. assets/img/proyek-08-qc-hmpwk.jpg (1280×800 px)',
       repoUrl: null,
       repoLabel: '[GANTI: URL Dokumen Laporan QC]'
     }
   };
+
+  // -----------------------------------------------------------------------
+  // 1b. GAMBAR PROYEK — satu sumber dari PROJECTS[id].image
+  //     Gambar yang sama dipakai untuk card proyek dan preview modal detail.
+  // -----------------------------------------------------------------------
+  function createProjectImage(data) {
+    const img = document.createElement('img');
+    img.src = data.image;
+    img.alt = `Pratinjau proyek ${data.title}`;
+    img.decoding = 'async';
+    return img;
+  }
+
+  document.querySelectorAll('.project-card[data-project-id]').forEach((card) => {
+    const data = PROJECTS[card.dataset.projectId];
+    const frame = card.querySelector('.mockup-frame');
+    if (!data || !data.image || !frame) return;
+
+    const img = createProjectImage(data);
+    img.loading = 'lazy';
+    // Placeholder/wireframe tetap tampil sampai gambar berhasil dimuat
+    img.addEventListener('load', () => frame.classList.add('has-image'));
+    img.addEventListener('error', () => img.remove());
+    frame.appendChild(img);
+  });
 
   // -----------------------------------------------------------------------
   // 2. TOAST HELPER
@@ -305,7 +341,7 @@
   const dialogRole = document.getElementById('dialog-role');
   const dialogYear = document.getElementById('dialog-year');
   const dialogImpact = document.getElementById('dialog-impact');
-  const dialogImageHint = document.getElementById('dialog-image-hint');
+  const dialogPreview = document.getElementById('dialog-preview');
   const dialogTagsLabel = document.getElementById('dialog-tags-label');
   const dialogTags = document.getElementById('dialog-tags');
   const dialogActionSlot = document.getElementById('dialog-action-slot');
@@ -344,6 +380,39 @@
     }
   }
 
+  function renderDialogPlaceholder(hintText) {
+    if (!dialogPreview) return;
+    dialogPreview.classList.remove('has-image');
+    dialogPreview.innerHTML = '';
+
+    const icon = document.createElement('span');
+    icon.className = 'placeholder-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9.5" r="1.5"></circle><path d="m21 16-5-5-4 4-2-2-7 7"></path></svg>';
+
+    const label = document.createElement('p');
+    label.className = 'placeholder-label';
+    label.textContent = '[GANTI: Screenshot Detail Proyek]';
+
+    const hint = document.createElement('p');
+    hint.className = 'placeholder-hint';
+    hint.textContent = hintText;
+
+    dialogPreview.append(icon, label, hint);
+  }
+
+  function renderDialogPreview(data) {
+    if (!dialogPreview) return;
+    renderDialogPlaceholder(data.imageHint);
+    if (!data.image) return;
+
+    const img = createProjectImage(data);
+    // Jika file gambar gagal dimuat, placeholder tetap tampil
+    img.addEventListener('load', () => dialogPreview.classList.add('has-image'));
+    img.addEventListener('error', () => img.remove());
+    dialogPreview.appendChild(img);
+  }
+
   function openProjectModal(projectId, triggerBtn) {
     const data = PROJECTS[projectId];
     if (!data || !dialog) return;
@@ -357,7 +426,7 @@
     dialogRole.textContent = data.role;
     dialogYear.textContent = data.year;
     dialogImpact.textContent = data.impact;
-    dialogImageHint.textContent = data.imageHint;
+    renderDialogPreview(data);
     dialogTagsLabel.textContent = data.tagsLabel;
 
     dialogTags.innerHTML = '';
@@ -443,7 +512,7 @@
   const copyEmailBtn = document.getElementById('copy-email-btn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', async () => {
-      const email = copyEmailBtn.dataset.copy || 'email@anda.com';
+      const email = copyEmailBtn.dataset.copy || 'vegygy13@gmail.com';
       let copied = false;
 
       if (navigator.clipboard && window.isSecureContext) {
@@ -474,14 +543,6 @@
       showToast(copied ? `Disalin: ${email}` : `Silakan salin manual: ${email}`);
     });
   }
-
-  // Placeholder LinkedIn click reminder (hapus handler ini setelah URL asli diisi)
-  document.querySelectorAll('[data-placeholder-link="linkedin"]').forEach((el) => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      showToast('Ganti href LinkedIn di kode HTML dengan URL profil Anda.');
-    });
-  });
 
   // -----------------------------------------------------------------------
   // 9. LIGHTWEIGHT REVEAL (Never leaves jumped-over elements hidden)

@@ -1,47 +1,31 @@
 <!DOCTYPE html>
 <!--
   ==============================================================================
-  PANDUAN EDIT CEPAT — PORTOFOLIO PRIBADI MONOKROM (SINGLE-FILE HTML)
+  PANDUAN EDIT CEPAT — PORTOFOLIO PRIBADI MONOKROM
   ==============================================================================
 
-  1. DATA PRIBADI (Gunakan Ctrl+F / Cmd+F untuk menemukan dan mengganti):
-     - [Nama Lengkap Anda]       -> Nama lengkap Anda (Header, Hero, Showcase, Footer)
-     - [INISIAL]                 -> Inisial monogram di header (contoh: "VA")
-     - [Nama]                    -> Nama panggilan singkat di header
-     - [email@anda.com]          -> Alamat email aktif (juga ganti pada href="mailto:...")
-     - [linkedin.com/in/username]-> URL & teks LinkedIn Anda
-     - [Tahun]                   -> Tahun hak cipta di footer (contoh: 2026)
-     - [Tahun Masuk – Sekarang]  -> Tahun masuk kuliah (contoh: 2023 – Sekarang)
-     - [Semester / IPK — Opsional] & [Organisasi / Minat Utama — Opsional]
-     - [GANTI: Sesuaikan paragraf perkenalan...] -> Hapus tag catatan setelah selesai
+  1. GANTI GAMBAR PROYEK (CARD & MODAL DETAIL):
+     - Simpan gambar di folder `assets/img/` (rasio disarankan 16:10, mis. 1280×800 px).
+     - Buka `assets/js/script.js`, cari `const PROJECTS = {`.
+     - Isi field `image` pada proyek terkait dengan path gambar, contoh:
+         image: 'assets/img/proyek-04-inventaris.jpeg',
+       Gambar yang sama otomatis dipakai untuk card proyek dan preview modal "Lihat Detail".
+     - Biarkan `image: null` jika gambar belum tersedia (tampilan placeholder tetap muncul).
+     - Field `imageHint` hanya teks saran yang tampil saat gambar belum diisi.
 
-  2. DAFTAR SLOT GAMBAR & RASIO YANG DISARANKAN (12 Slot Total):
-     Letakkan semua file gambar Anda di folder `assets/` sejajar dengan `index.html`.
-     - assets/foto-profil.jpg           -> Rasio 4:5  (contoh: 800×1000 px) — Hero Kanan
-     - assets/highlight-hmpwk.jpg       -> Rasio 16:10 (contoh: 1280×800 px) — Showcase Bar 01
-     - assets/highlight-sipencak.jpg    -> Rasio 16:10 (contoh: 1280×800 px) — Showcase Bar 02
-     - assets/highlight-mygriya.jpg     -> Rasio 16:10 (contoh: 1280×800 px) — Showcase Bar 03
-     - assets/proyek-01-hmpwk.jpg       -> Rasio 16:10 (contoh: 1280×800 px) — Proyek 01
-     - assets/proyek-02-sipencak.jpg    -> Rasio 16:10 (contoh: 1280×800 px) — Proyek 02
-     - assets/proyek-03-citra.jpg       -> Rasio 16:10 (contoh: 1280×800 px) — Proyek 03
-     - assets/proyek-04-inventaris.jpg  -> Rasio 16:10 (contoh: 1280×800 px) — Proyek 04
-     - assets/proyek-05-kimiasik.jpg    -> Rasio 16:10 (contoh: 1280×800 px) — Proyek 05
-     - assets/proyek-06-uiux-hmpwk.jpg  -> Rasio 16:10 (contoh: 1280×800 px) — Proyek 06
-     - assets/proyek-07-mygriya.jpg     -> Rasio 16:10 (contoh: 1280×800 px) — Proyek 07
-     - assets/proyek-08-qc-hmpwk.jpg    -> Rasio 16:10 (contoh: 1280×800 px) — Proyek 08
+  2. DATA DETAIL PROYEK (MODAL POPUP):
+     - Di `const PROJECTS = {` pada `assets/js/script.js`, lengkapi:
+       role, year, impact, repoUrl, dan repoLabel.
+     - Jika `repoUrl` diisi, tombol tautan di modal otomatis aktif.
 
-  3. CARA MENGGANTI PLACEHOLDER DENGAN GAMBAR ASLI:
-     a) Simpan foto/screenshot ke folder `assets/` sesuai nama di atas.
-     b) Di dalam setiap kontainer gambar (.portrait-frame, .showcase-slot, .mockup-frame),
-        hapus tanda komentar pada baris `<img src="assets/..." alt="..." ...>`.
-     c) Hapus blok `<div class="placeholder-overlay">...</div>` (dan wireframe jika perlu)
-        agar gambar tampil penuh dengan sudut membulat rapi (`object-fit: cover`).
+  3. GAMBAR LAIN (HERO & SHOWCASE):
+     - Foto profil  : assets/img/midnight.jpeg         (rasio 4:5)
+     - Showcase 01  : assets/img/highlight-hmpwk.jpeg   (rasio 16:10)
+     - Showcase 02  : assets/img/highlight-sipencak.jpeg
+     - Showcase 03  : assets/img/highlight-citra.jpeg
 
-  4. DATA DETAIL PROYEK (MODAL POPUP):
-     Cari variabel `const PROJECTS = [` di file `script.js` untuk
-     memperbarui `role`, `year`, `impact`, `repoUrl`, `demoUrl`, dan `image` (uncomment
-     saat gambar sudah tersedia) agar modal "Lihat Detail" menampilkan data asli Anda.
-
+  4. DATA KONTAK & FOOTER:
+     - Email, LinkedIn, GitHub, nama, dan tahun berada di bagian `#kontak` pada file ini.
   ==============================================================================
 -->
 <html lang="id">
@@ -155,18 +139,7 @@
           <!-- Right Column: 4:5 Monochrome Portrait Placeholder -->
           <div class="hero-portrait-wrap">
             <div class="portrait-frame">
-              <!-- GANTI GAMBAR: Hapus komentar <img> di bawah dan hapus <div class="placeholder-overlay"> -->
               <img src="assets/img/midnight.jpeg" alt="Foto Saya">
-              <!-- <div class="placeholder-overlay">
-                <span class="placeholder-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"></path>
-                    <circle cx="12" cy="13" r="3.5"></circle>
-                  </svg>
-                </span>
-                <p class="placeholder-label">[GANTI: Foto Profil Monokrom]</p>
-                <p class="placeholder-hint">Rasio disarankan: 4:5<br>(contoh: 800×1000 px)</p>
-              </div> -->
             </div>
           </div>
         </div>
@@ -177,31 +150,16 @@
             <!-- Highlight 01 -->
             <div class="showcase-slot">
               <img src="assets/img/highlight-hmpwk.jpeg" alt="Highlight Sistem Informasi HMPWK UBB">
-              <!-- <div class="placeholder-overlay">
-                <span class="showcase-slot-index">01</span>
-                <p class="placeholder-label">[GANTI: Highlight hmpwk-system]</p>
-                <p class="placeholder-hint">Rasio 16:10 · 1280×800 px</p>
-              </div> -->
             </div>
 
             <!-- Highlight 02 -->
             <div class="showcase-slot">
               <img src="assets/img/highlight-sipencak.jpeg" alt="Highlight Aplikasi SIPENCAK">
-              <!-- <div class="placeholder-overlay">
-                <span class="showcase-slot-index">02</span>
-                <p class="placeholder-label">[GANTI: Highlight SIPENCAK]</p>
-                <p class="placeholder-hint">Rasio 16:10 · 1280×800 px</p>
-              </div> -->
             </div>
 
             <!-- Highlight 03 -->
             <div class="showcase-slot">
               <img src="assets/img/highlight-citra.jpeg" alt="Highlight Dekstop App Citra Elektronik">
-              <!-- <div class="placeholder-overlay">
-                <span class="showcase-slot-index">03</span>
-                <p class="placeholder-label">[GANTI: Highlight MyGriya UI/UX]</p>
-                <p class="placeholder-hint">Rasio 16:10 · 1280×800 px</p>
-              </div> -->
             </div>
           </div>
 
@@ -212,7 +170,7 @@
             </div>
             <div class="showcase-contact">
               <p>Bangka Belitung, Indonesia</p>
-              <p><a href="mailto:email@anda.com">vegygy13@gmail.com</a></p>
+              <p><a href="mailto:vegygy13@gmail.com">vegygy13@gmail.com</a></p>
               <p><a href="https://github.com/Only-Vegy" target="_blank" rel="noopener noreferrer">github.com/Only-Vegy</a></p>
             </div>
           </div>
@@ -255,7 +213,6 @@
               </div>
             </dl>
 
-            <dl class="edu-meta-list"></dl>
             <div class="academic-focus">
               <h4 class="academic-focus-title">Pengalaman Organisasi</h4>
               <ul class="academic-focus-list">
@@ -363,11 +320,11 @@
                   </div>
                 </div>
               </div>
-              <img src="assets/img/highlight-hmpwk.jpeg" alt="Mockup Sistem Informasi HMPWK UBB (hmpwk-system)">
-              <!-- <div class="placeholder-overlay">
+              <!-- Gambar diisi otomatis dari PROJECTS[id].image di assets/js/script.js -->
+              <div class="placeholder-overlay">
                 <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
                 <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (hmpwk-system)</p>
-              </div> -->
+              </div>
             </div>
             <div class="project-body">
               <div class="project-meta-top">
@@ -422,7 +379,6 @@
                   </div>
                 </div>
               </div>
-              <!-- <img src="assets/proyek-02-sipencak.jpg" alt="Mockup Aplikasi SIPENCAK"> -->
               <div class="placeholder-overlay">
                 <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
                 <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (SIPENCAK)</p>
@@ -472,7 +428,6 @@
                   </div>
                 </div>
               </div>
-              <!-- <img src="assets/proyek-03-citra.jpg" alt="Mockup Website Citra Elektronik"> -->
               <div class="placeholder-overlay">
                 <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
                 <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (Citra Elektronik)</p>
@@ -522,7 +477,6 @@
                   </div>
                 </div>
               </div>
-              <!-- <img src="assets/proyek-04-inventaris.jpg" alt="Mockup Aplikasi Desktop Manajemen Pembelian dan Inventaris"> -->
               <div class="placeholder-overlay">
                 <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
                 <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (Java Swing)</p>
@@ -572,7 +526,6 @@
                   </div>
                 </div>
               </div>
-              <!-- <img src="assets/proyek-05-kimiasik.jpg" alt="Mockup Website KimiAsik"> -->
               <div class="placeholder-overlay">
                 <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
                 <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (KimiAsik)</p>
@@ -624,7 +577,6 @@
                   </div>
                 </div>
               </div>
-              <!-- <img src="assets/proyek-06-uiux-hmpwk.jpg" alt="Mockup Desain UI/UX Sistem Informasi HMPWK UBB"> -->
               <div class="placeholder-overlay">
                 <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
                 <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (UI/UX HMPWK)</p>
@@ -673,7 +625,6 @@
                   </div>
                 </div>
               </div>
-              <!-- <img src="assets/proyek-07-mygriya.jpg" alt="Mockup Desain UI/UX MyGriya"> -->
               <div class="placeholder-overlay">
                 <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
                 <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (MyGriya)</p>
@@ -712,7 +663,6 @@
                   <div class="wf-qc-row"><span class="wf-qc-check"></span><span class="wf-qc-bar" style="width:74%;"></span><span class="wf-qc-badge"></span></div>
                 </div>
               </div>
-              <!-- <img src="assets/proyek-08-qc-hmpwk.jpg" alt="Dokumentasi Software Testing dan Quality Control hmpwk-system"> -->
               <div class="placeholder-overlay">
                 <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
                 <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (Dokumen QC)</p>
@@ -762,18 +712,18 @@
           <div class="contact-pills">
             <!-- Email Pill with Copy Button -->
             <div class="contact-pill-group">
-              <a href="mailto:email@anda.com" class="contact-pill-main">
+              <a href="mailto:vegygy13@gmail.com" class="contact-pill-main">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="5" width="18" height="14" rx="2"></rect>
                   <path d="m3 7 9 6 9-6"></path>
                 </svg>
-                <span>[email@anda.com]</span>
+                <span>vegygy13@gmail.com</span>
               </a>
               <button
                 type="button"
                 class="contact-copy-btn"
                 id="copy-email-btn"
-                data-copy="email@anda.com"
+                data-copy="vegygy13@gmail.com"
                 aria-label="Salin alamat email"
                 title="Salin email ke clipboard"
               >
@@ -793,12 +743,12 @@
               GitHub ↗
             </a>
 
-            <!-- LinkedIn Pill (Editable Placeholder) -->
-            <a href="#kontak" class="pill pill-dark contact-pill" data-placeholder-link="linkedin">
+            <!-- LinkedIn Pill -->
+            <a href="https://www.linkedin.com/in/vegymembalong/" target="_blank" rel="noopener noreferrer" class="pill pill-dark contact-pill">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
               </svg>
-              [linkedin.com/in/username]
+              LinkedIn ↗
             </a>
 
             <!-- Location Info Pill -->
@@ -813,8 +763,8 @@
         </div>
 
         <footer class="site-footer">
-          <p class="footer-signoff">Terima kasih — [Nama Lengkap Anda]</p>
-          <p>&copy; [Tahun] [Nama Lengkap Anda]. Seluruh hak cipta dilindungi.</p>
+          <p class="footer-signoff">Terima kasih — Vegy Membalong</p>
+          <p>&copy; 2026 Vegy Membalong. Seluruh hak cipta dilindungi.</p>
         </footer>
       </div>
     </section>
@@ -839,7 +789,7 @@
 
     <div class="dialog-scroll">
       <div class="dialog-preview" id="dialog-preview">
-        <!-- Ganti dengan tag <img> atau galeri screenshot Anda saat sudah siap -->
+        <!-- Preview diisi otomatis oleh script.js dari PROJECTS[id].image -->
         <span class="placeholder-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="16" rx="2"></rect>
@@ -847,8 +797,8 @@
             <path d="m21 16-5-5-4 4-2-2-7 7"></path>
           </svg>
         </span>
-        <p class="placeholder-label">[GANTI: Screenshot Detail Proyek — Bisa ditambah galeri]</p>
-        <p class="placeholder-hint" id="dialog-image-hint">Rasio disarankan: 16:9 / 16:10</p>
+        <p class="placeholder-label">[GANTI: Screenshot Detail Proyek]</p>
+        <p class="placeholder-hint" id="dialog-image-hint">Rasio disarankan: 16:10 (1280×800 px)</p>
       </div>
 
       <div>

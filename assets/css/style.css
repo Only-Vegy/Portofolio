@@ -535,7 +535,6 @@ div[id="keahlian"] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%);
 }
 
 .placeholder-overlay {
@@ -626,7 +625,6 @@ div[id="keahlian"] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%);
 }
 
 .showcase-slot .placeholder-overlay {
@@ -976,12 +974,17 @@ div[id="keahlian"] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%);
   transition: transform 0.5s var(--ease);
 }
 
 .project-card:hover .mockup-frame img {
   transform: scale(1.02);
+}
+
+/* Saat gambar proyek berhasil dimuat, sembunyikan wireframe & placeholder */
+.mockup-frame.has-image .wf-scene,
+.mockup-frame.has-image .placeholder-overlay {
+  display: none;
 }
 
 /* Minimalist CSS Wireframe Silhouettes per Project Type */
@@ -1625,11 +1628,13 @@ dialog.project-dialog::backdrop {
 }
 
 .dialog-preview {
+  position: relative;
   flex-shrink: 0;
   width: 100%;
-  aspect-ratio: 16 / 6;
+  aspect-ratio: 16 / 10;
   min-height: 140px;
-  max-height: 180px;
+  max-height: 280px;
+  overflow: hidden;
   background-color: var(--bg-mockup);
   border: 1.5px dashed var(--border-strong);
   border-radius: var(--radius-md);
@@ -1640,6 +1645,30 @@ dialog.project-dialog::backdrop {
   text-align: center;
   padding: 14px 18px;
   gap: 6px;
+}
+
+.dialog-preview.has-image {
+  aspect-ratio: auto;
+  min-height: 0;
+  max-height: none;
+  border: none;
+  padding: 0;
+  gap: 0;
+}
+
+.dialog-preview.has-image .placeholder-icon,
+.dialog-preview.has-image .placeholder-label,
+.dialog-preview.has-image .placeholder-hint {
+  display: none;
+}
+
+.dialog-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  object-fit: contain;
+  background-color: var(--bg-mockup);
 }
 
 .dialog-title {
