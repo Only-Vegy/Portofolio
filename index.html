@@ -16,8 +16,10 @@
 
   2. DATA DETAIL PROYEK (MODAL POPUP):
      - Di `const PROJECTS = {` pada `assets/js/script.js`, lengkapi:
-       role, year, impact, repoUrl, dan repoLabel.
+       role, year, impact, repoUrl, repoLabel, dan webUrl.
      - Jika `repoUrl` diisi, tombol tautan di modal otomatis aktif.
+     - Jika `webUrl` diisi (mis. `https://namadomain.com`), tombol "Kunjungi Web ↗"
+       otomatis muncul di kartu proyek & modal. Kosongkan `webUrl: ''` jika belum dihosting.
 
   3. GAMBAR LAIN (HERO & SHOWCASE):
      - Foto profil  : assets/img/midnight.jpeg, assets/img/saya_hmti.jpeg, assets/img/profil-3.jpeg
@@ -337,8 +339,8 @@
               </div>
               <!-- Gambar diisi otomatis dari PROJECTS[id].images[0] di assets/js/script.js -->
               <div class="placeholder-overlay">
-                <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
-                <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (hmpwk-system)</p>
+                <p class="placeholder-label">Screenshot Proyek</p>
+                <p class="placeholder-hint">Rasio 16:10 · 1280×800 px</p>
               </div>
             </div>
             <div class="project-body">
@@ -413,12 +415,12 @@
                 <li class="mini-tag">MVVM</li>
                 <li class="mini-tag">Retrofit</li>
                 <li class="mini-tag">PHP Native</li>
-                <li class="mini-tag">MySQL (db_kua)</li>
+                <li class="mini-tag">MySQL</li>
               </ul>
               <div class="project-footer">
                 <div class="project-footer-inner">
                   <button type="button" class="pill pill-outline card-btn" data-open-modal="02">Lihat Detail</button>
-                  <span class="card-link-muted">[GANTI: Tautan Repo]</span>
+                  <a href="https://github.com/Only-Vegy/TugasBesarKelompok7.git" target="_blank" rel="noopener noreferrer" class="pill pill-dark card-btn">GitHub <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
             </div>
@@ -466,7 +468,7 @@
               <div class="project-footer">
                 <div class="project-footer-inner">
                   <button type="button" class="pill pill-outline card-btn" data-open-modal="03">Lihat Detail</button>
-                  <span class="card-link-muted">[GANTI: Tautan Repo]</span>
+                  <a href="https://github.com/Only-Vegy/CitraElektronik.git" target="_blank" rel="noopener noreferrer" class="pill pill-dark card-btn">GitHub <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
             </div>
@@ -503,7 +505,7 @@
                 <span class="project-number">04</span>
               </div>
               <h3 class="project-title">Aplikasi Desktop Manajemen Pembelian &amp; Inventaris</h3>
-              <p class="project-desc">Aplikasi desktop berbasis OOP untuk pengelolaan data master (Admin, Produk/Barang, Supplier) dan transaksi pembelian, dikemas menjadi file eksekusi Windows (<code>.exe</code>).</p>
+              <p class="project-desc">Aplikasi desktop berbasis OOP untuk pengelolaan data master (Admin, Produk/Barang, Supplier) dan transaksi pembelian Citra Elektronik, dikemas menjadi file eksekusi Windows (<code>.exe</code>).</p>
               <p class="project-stack-label">Tech Stack</p>
               <ul class="tag-row">
                 <li class="mini-tag">Java</li>
@@ -516,7 +518,7 @@
               <div class="project-footer">
                 <div class="project-footer-inner">
                   <button type="button" class="pill pill-outline card-btn" data-open-modal="04">Lihat Detail</button>
-                  <span class="card-link-muted">[GANTI: Tautan Repo]</span>
+                  <a href="https://github.com/Only-Vegy/CitraElektronik-Dekstop-App.git" target="_blank" rel="noopener noreferrer" class="pill pill-dark card-btn">GitHub <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
             </div>
@@ -562,7 +564,7 @@
               <div class="project-footer">
                 <div class="project-footer-inner">
                   <button type="button" class="pill pill-outline card-btn" data-open-modal="05">Lihat Detail</button>
-                  <span class="card-link-muted">[GANTI: Tautan Demo/Repo]</span>
+                  <a href="https://github.com/Only-Vegy/KimiAsik.git" target="_blank" rel="noopener noreferrer" class="pill pill-dark card-btn">GitHub <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
             </div>
@@ -606,14 +608,15 @@
               <p class="project-desc">Perancangan antarmuka dan alur pengguna untuk halaman publik, autentikasi, serta dashboard peran Anggota, Sekretaris, dan Kominfo agar navigasi informasi organisasi rapi dan mudah digunakan.</p>
               <p class="project-stack-label">Fokus</p>
               <ul class="tag-row">
-                <li class="mini-tag">Information Architecture</li>
-                <li class="mini-tag">User Flow</li>
-                <li class="mini-tag">Responsive UI Design</li>
+                <li class="mini-tag">Figma</li>
+                <li class="mini-tag">Client Requirement</li>
+                <li class="mini-tag">UI/UX</li>
+                <li class="mini-tag">Draw.io</li>
               </ul>
               <div class="project-footer">
                 <div class="project-footer-inner">
                   <button type="button" class="pill pill-outline card-btn" data-open-modal="06">Lihat Detail</button>
-                  <span class="card-link-muted">[GANTI: Tautan Figma]</span>
+                  <a href="https://www.figma.com/proto/ztrz1y9jgQ8zXQjOctDpIo/Untitled?node-id=0-1&t=a5U6gR0uY0aPgUAf-1" target="_blank" rel="noopener noreferrer" class="pill pill-dark card-btn">Prototipe <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
             </div>
@@ -654,14 +657,15 @@
               <p class="project-desc">Perancangan pengalaman pengguna platform pencarian dan manajemen kos (MyGriya), berfokus pada kemudahan eksplorasi kamar, kejelasan informasi fasilitas dan harga, serta alur pemesanan yang intuitif.</p>
               <p class="project-stack-label">Fokus</p>
               <ul class="tag-row">
-                <li class="mini-tag">User Experience</li>
-                <li class="mini-tag">Wireframing</li>
-                <li class="mini-tag">UI Design</li>
+                <li class="mini-tag">Figma</li>
+                <li class="mini-tag">Client Requirement</li>
+                <li class="mini-tag">UI/UX</li>
+                <li class="mini-tag">Draw.io</li>
               </ul>
               <div class="project-footer">
                 <div class="project-footer-inner">
                   <button type="button" class="pill pill-outline card-btn" data-open-modal="07">Lihat Detail</button>
-                  <span class="card-link-muted">[GANTI: Tautan Figma]</span>
+                  <a href="https://www.figma.com/proto/v72zno82Ly4rrEw2FSePvC/Proyek-RPL-PW-1234?node-id=1-41&t=JtfvcB29MAl2xdfh-1" target="_blank" rel="noopener noreferrer" class="pill pill-dark card-btn">Prototipe <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
             </div>
@@ -690,10 +694,11 @@
               </div>
               <h3 class="project-title">Software Testing &amp; Quality Control (QC) — <code>hmpwk-system</code></h3>
               <p class="project-desc">Pelaksanaan pengujian fungsional menggunakan metode Black-Box Testing pada keempat level pengguna serta validasi kesesuaian fitur terhadap kebutuhan organisasi melalui User Acceptance Testing (UAT).</p>
-              <p class="project-stack-label">Metode</p>
+              <p class="project-stack-label">Metode & Dokument</p>
               <ul class="tag-row">
                 <li class="mini-tag">Black-Box Testing</li>
                 <li class="mini-tag">User Acceptance Testing (UAT)</li>
+                <li class="mini-tag">Requirements Specification</li>
               </ul>
               <div class="project-footer">
                 <div class="project-footer-inner">
@@ -708,6 +713,24 @@
           <div class="empty-state" id="empty-state" hidden>
             <p>Belum ada proyek pada kategori ini.</p>
           </div>
+        </div>
+
+        <!-- Tombol Lihat Lebih Banyak / Sedikit (dikendalikan oleh script.js) -->
+        <div class="projects-more" id="projects-more" hidden>
+          <button type="button" class="pill pill-outline projects-more-btn" id="projects-more-btn" aria-controls="projects-grid" disabled>
+            <span>Lihat Lebih Banyak</span>
+            <svg class="projects-more-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14"></path>
+              <path d="m19 12-7 7-7-7"></path>
+            </svg>
+          </button>
+          <button type="button" class="pill pill-outline projects-more-btn" id="projects-less-btn" aria-controls="projects-grid" disabled hidden>
+            <span>Lihat Lebih Sedikit</span>
+            <svg class="projects-more-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19V5"></path>
+              <path d="m5 12 7-7 7 7"></path>
+            </svg>
+          </button>
         </div>
       </div>
     </section>

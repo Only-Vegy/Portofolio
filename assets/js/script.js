@@ -10,6 +10,8 @@
   //                 untuk card proyek; semua gambar tampil sebagai stack yang bisa
   //                 diklik di preview modal "Lihat Detail". Array kosong [] = placeholder.
   //    - role, year, impact, repoUrl, repoLabel : data detail di modal.
+  //    - webUrl   : opsional, URL web yang sudah dihosting. Jika diisi, tombol
+  //                 "Kunjungi Web ↗" otomatis muncul di kartu & modal. Kosongkan jika belum.
   // -----------------------------------------------------------------------
   const PROJECTS = {
     '01': {
@@ -22,10 +24,11 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      images: ['assets/img/highlight-hmpwk.jpeg', 'assets/img/highlight-hmpwk.jpeg'],
+      images: ['assets/img/highlight-hmpwk.jpeg', 'assets/img/hmpwkweb/hmpwk1.png','assets/img/hmpwkweb/hmpwk2.png','assets/img/hmpwkweb/hmpwk3.png','assets/img/hmpwkweb/hmpwk4.png'],
       imageHint: 'PROJECTS[\'01\'].images (1–5 gambar), mis. assets/img/proyek-01-hmpwk.jpeg (1280×800 px)',
       repoUrl: 'https://github.com/Only-Vegy/hmpwk-system.git',
-      repoLabel: 'Buka GitHub ↗'
+      repoLabel: 'Buka GitHub ↗',
+      webUrl: 'https://hmpwkubb.web.id/hmpwk-system/modules/public/beranda.php'
     },
     '02': {
       index: '02',
@@ -39,8 +42,9 @@
       impact: '[GANTI: Hasil / Dampak]',
       images: ['assets/img/highlight-sipencak.jpeg'],
       imageHint: 'Isi PROJECTS[\'02\'].images (1–5 gambar), mis. assets/img/proyek-02-sipencak.jpeg (1280×800 px)',
-      repoUrl: null,
-      repoLabel: '[GANTI: URL Repositori / Demo]'
+      repoUrl: 'https://github.com/Only-Vegy/TugasBesarKelompok7.git',
+      repoLabel: 'Buka GitHub ↗',
+      webUrl: ''
     },
     '03': {
       index: '03',
@@ -52,25 +56,27 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      images: ['assets/img/highlight-citra.jpeg'],
+      images: ['assets/img/citraweb/citraweb1.jpeg','assets/img/citraweb/citraweb2.png','assets/img/citraweb/citraweb3.png','assets/img/citraweb/citraweb4.png','assets/img/citraweb/citraweb5.png'],
       imageHint: 'Isi PROJECTS[\'03\'].images (1–5 gambar), mis. assets/img/proyek-03-citra.jpeg (1280×800 px)',
-      repoUrl: null,
-      repoLabel: '[GANTI: URL Repositori / Demo]'
+      repoUrl: 'https://github.com/Only-Vegy/CitraElektronik.git',
+      repoLabel: 'Buka GitHub ↗',
+      webUrl: ''
     },
     '04': {
       index: '04',
       categoryLabel: 'Mobile & Desktop',
       title: 'Aplikasi Desktop Manajemen Pembelian & Inventaris',
-      description: 'Aplikasi desktop berbasis OOP untuk pengelolaan data master (Admin, Produk/Barang, Supplier) dan transaksi pembelian, dikemas menjadi file eksekusi Windows (.exe).',
+      description: 'Aplikasi desktop berbasis OOP untuk pengelolaan data master (Admin, Produk/Barang, Supplier) dan transaksi pembelian Citra Elektronik, dikemas menjadi file eksekusi Windows (.exe).',
       tagsLabel: 'Tech Stack',
       tags: ['Java', 'Java Swing', 'NetBeans GUI Builder', 'MVC/DAO', 'MySQL', 'Creator Pro'],
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      images: [], // isi 1–5 path, mis. ['assets/img/proyek-04-inventaris.jpg']
+      images: ['assets/img/highlight-citra.jpeg', 'assets/img/citradeks/citradeks1.png','assets/img/citradeks/citradeks2.png','assets/img/citradeks/citradeks3.png','assets/img/citradeks/citradeks4.png'],
       imageHint: 'Isi PROJECTS[\'04\'].images (1–5 gambar), mis. assets/img/proyek-04-inventaris.jpg (1280×800 px)',
-      repoUrl: null,
-      repoLabel: '[GANTI: URL Repositori / Demo]'
+      repoUrl: 'https://github.com/Only-Vegy/CitraElektronik-Dekstop-App.git',
+      repoLabel: 'Buka GitHub ↗',
+      webUrl: ''
     },
     '05': {
       index: '05',
@@ -82,10 +88,11 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      images: [], // isi 1–5 path, mis. ['assets/img/proyek-05-kimiasik.jpg']
+      images: ['assets/img/kimiasik/kimiasik1.jpeg', 'assets/img/kimiasik/kimiasik2.png', 'assets/img/kimiasik/kimiasik3.png', 'assets/img/kimiasik/kimiasik4.png', 'assets/img/kimiasik/kimiasik5.png'], // isi 1–5 path, mis. ['assets/img/proyek-05-kimiasik.jpg']
       imageHint: 'Isi PROJECTS[\'05\'].images (1–5 gambar), mis. assets/img/proyek-05-kimiasik.jpg (1280×800 px)',
-      repoUrl: null,
-      repoLabel: '[GANTI: URL Demo / Repositori]'
+      repoUrl: 'https://github.com/Only-Vegy/KimiAsik.git',
+      repoLabel: 'Buka GitHub ↗',
+      webUrl: ''
     },
     '06': {
       index: '06',
@@ -97,10 +104,11 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      images: [], // isi 1–5 path, mis. ['assets/img/proyek-06-uiux-hmpwk.jpg']
+      images: ['assets/img/hmpwkuiux/uihmpwk1.jpeg', 'assets/img/hmpwkuiux/uihmpwk2.png', 'assets/img/hmpwkuiux/uihmpwk3.png', 'assets/img/hmpwkuiux/uihmpwk4.png', 'assets/img/hmpwkuiux/uihmpwk5.png'], // isi 1–5 path, mis. ['assets/img/proyek-06-uiux-hmpwk.jpg']
       imageHint: 'Isi PROJECTS[\'06\'].images (1–5 gambar), mis. assets/img/proyek-06-uiux-hmpwk.jpg (1280×800 px)',
-      repoUrl: null,
-      repoLabel: '[GANTI: URL Prototipe Figma]'
+      repoUrl: 'https://www.figma.com/proto/ztrz1y9jgQ8zXQjOctDpIo/Untitled?node-id=0-1&t=a5U6gR0uY0aPgUAf-1',
+      repoLabel: 'Lihat Prototipe ↗',
+      webUrl: ''
     },
     '07': {
       index: '07',
@@ -112,10 +120,11 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      images: [], // isi 1–5 path, mis. ['assets/img/proyek-07-mygriya.jpg']
+      images: ['assets/img/mygriya/mygriya1.jpeg', 'assets/img/mygriya/mygriya2.png', 'assets/img/mygriya/mygriya3.png', 'assets/img/mygriya/mygriya4.png', 'assets/img/mygriya/mygriya5.png'], // isi 1–5 path, mis. ['assets/img/proyek-07-mygriya.jpg']
       imageHint: 'Isi PROJECTS[\'07\'].images (1–5 gambar), mis. assets/img/proyek-07-mygriya.jpg (1280×800 px)',
-      repoUrl: null,
-      repoLabel: '[GANTI: URL Prototipe Figma]'
+      repoUrl: 'https://www.figma.com/proto/v72zno82Ly4rrEw2FSePvC/Proyek-RPL-PW-1234?node-id=1-41&t=JtfvcB29MAl2xdfh-1',
+      repoLabel: 'Lihat Prototipe ↗',
+      webUrl: ''
     },
     '08': {
       index: '08',
@@ -130,7 +139,8 @@
       images: [], // isi 1–5 path, mis. ['assets/img/proyek-08-qc-hmpwk.jpg']
       imageHint: 'Isi PROJECTS[\'08\'].images (1–5 gambar), mis. assets/img/proyek-08-qc-hmpwk.jpg (1280×800 px)',
       repoUrl: null,
-      repoLabel: '[GANTI: URL Dokumen Laporan QC]'
+      repoLabel: '[GANTI: URL Dokumen Laporan QC]',
+      webUrl: ''
     }
   };
 
@@ -146,6 +156,26 @@
     return img;
   }
 
+  function getExternalUrl(value) {
+    if (typeof value !== 'string') return '';
+    const url = value.trim();
+    return /^https?:\/\//i.test(url) ? url : '';
+  }
+
+  function createExternalLink(href, label, className) {
+    const link = document.createElement('a');
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = className;
+    link.appendChild(document.createTextNode(`${label} `));
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '↗';
+    link.appendChild(arrow);
+    return link;
+  }
+
   document.querySelectorAll('.project-card[data-project-id]').forEach((card) => {
     const data = PROJECTS[card.dataset.projectId];
     const frame = card.querySelector('.mockup-frame');
@@ -158,6 +188,26 @@
     img.addEventListener('load', () => frame.classList.add('has-image'));
     img.addEventListener('error', () => img.remove());
     frame.appendChild(img);
+  });
+
+  // Tautan web opsional di kartu proyek (hanya tampil jika PROJECTS[id].webUrl diisi)
+  document.querySelectorAll('.project-card[data-project-id]').forEach((card) => {
+    const data = PROJECTS[card.dataset.projectId];
+    const footerInner = card.querySelector('.project-footer-inner');
+    const webUrl = data ? getExternalUrl(data.webUrl) : '';
+    if (!webUrl || !footerInner || footerInner.querySelector('.project-footer-links')) return;
+
+    const detailBtn = footerInner.querySelector(':scope > button[data-open-modal]');
+    const linksWrap = document.createElement('div');
+    linksWrap.className = 'project-footer-links';
+
+    Array.from(footerInner.children).forEach((child) => {
+      if (child !== detailBtn) linksWrap.appendChild(child);
+    });
+
+    const webLink = createExternalLink(webUrl, 'Kunjungi Web', 'pill pill-outline card-btn');
+    linksWrap.insertBefore(webLink, linksWrap.firstChild);
+    footerInner.appendChild(linksWrap);
   });
 
   // -----------------------------------------------------------------------
@@ -293,44 +343,109 @@
   window.addEventListener('resize', scheduleActiveNav, { passive: true });
 
   // -----------------------------------------------------------------------
-  // 6. CATEGORY FILTER PILLS
+  // 6. CATEGORY FILTER PILLS + "LIHAT LEBIH BANYAK / SEDIKIT"
   // -----------------------------------------------------------------------
+  const INITIAL_VISIBLE_PROJECTS = 4;
+  const PROJECT_LOAD_STEP = 4;
+
   const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
   const projectCards = Array.from(document.querySelectorAll('.project-card'));
   const projectCount = document.getElementById('project-count');
   const emptyState = document.getElementById('empty-state');
+  const projectsMore = document.getElementById('projects-more');
+  const projectsMoreBtn = document.getElementById('projects-more-btn');
+  const projectsLessBtn = document.getElementById('projects-less-btn');
   const totalProjects = projectCards.length;
+
+  let activeFilter = 'all';
+  let visibleLimit = INITIAL_VISIBLE_PROJECTS;
+
+  function updateProjects({ animate = false, animateFrom = 0 } = {}) {
+    const matchingCards = projectCards.filter((card) => (
+      activeFilter === 'all' || card.dataset.category === activeFilter
+    ));
+
+    let shownCount = 0;
+
+    projectCards.forEach((card) => {
+      const matchIndex = matchingCards.indexOf(card);
+      const isMatch = matchIndex !== -1;
+
+      card.classList.remove('is-filtering-in');
+
+      if (!isMatch) {
+        card.classList.add('is-hidden');
+        return;
+      }
+
+      if (matchIndex < visibleLimit) {
+        card.classList.remove('is-hidden');
+        card.classList.add('is-in'); // pastikan tetap terlihat meski belum ter-observe
+        shownCount += 1;
+
+        if (animate && matchIndex >= animateFrom) {
+          // Force reflow singkat untuk transisi fade halus
+          void card.offsetWidth;
+          card.classList.add('is-filtering-in');
+        }
+      } else {
+        card.classList.add('is-hidden');
+      }
+    });
+
+    if (projectCount) {
+      projectCount.textContent = `Menampilkan ${shownCount} dari ${totalProjects} proyek`;
+    }
+
+    if (emptyState) {
+      emptyState.hidden = matchingCards.length > 0;
+    }
+
+    if (projectsMore && projectsMoreBtn && projectsLessBtn) {
+      const matchingCount = matchingCards.length;
+      const canToggle = matchingCount > INITIAL_VISIBLE_PROJECTS;
+      const hasMore = matchingCount > shownCount;
+      const canShowLess = visibleLimit > INITIAL_VISIBLE_PROJECTS;
+
+      projectsMore.hidden = !canToggle;
+      projectsMoreBtn.disabled = !hasMore;
+      projectsLessBtn.hidden = !canShowLess;
+      projectsLessBtn.disabled = !canShowLess;
+    }
+  }
 
   filterPills.forEach((pill) => {
     pill.addEventListener('click', () => {
       const filter = pill.dataset.filter;
+      if (filter === activeFilter) return;
+
+      activeFilter = filter;
+      visibleLimit = INITIAL_VISIBLE_PROJECTS;
 
       filterPills.forEach((btn) => {
         btn.setAttribute('aria-pressed', String(btn === pill));
       });
 
-      let visibleCount = 0;
-
-      projectCards.forEach((card) => {
-        const match = filter === 'all' || card.dataset.category === filter;
-        card.classList.remove('is-filtering-in');
-
-        if (match) {
-          card.classList.remove('is-hidden');
-          card.classList.add('is-in'); // pastikan tetap terlihat meski belum ter-observe
-          // Force reflow singkat untuk transisi fade halus
-          void card.offsetWidth;
-          card.classList.add('is-filtering-in');
-          visibleCount += 1;
-        } else {
-          card.classList.add('is-hidden');
-        }
-      });
-
-      projectCount.textContent = `Menampilkan ${visibleCount} dari ${totalProjects} proyek`;
-      emptyState.hidden = visibleCount > 0;
+      updateProjects({ animate: true });
     });
   });
+
+  if (projectsMoreBtn) {
+    projectsMoreBtn.addEventListener('click', () => {
+      const previousLimit = visibleLimit;
+      visibleLimit += PROJECT_LOAD_STEP;
+      updateProjects({ animate: true, animateFrom: previousLimit });
+    });
+  }
+
+  if (projectsLessBtn) {
+    projectsLessBtn.addEventListener('click', () => {
+      visibleLimit = INITIAL_VISIBLE_PROJECTS;
+      updateProjects();
+    });
+  }
+
+  updateProjects();
 
   // -----------------------------------------------------------------------
   // 7. NATIVE <dialog> PROJECT DETAIL MODAL
@@ -496,15 +611,22 @@
     });
 
     dialogActionSlot.innerHTML = '';
-    if (data.repoUrl) {
+    const webUrl = getExternalUrl(data.webUrl);
+    const repoUrl = getExternalUrl(data.repoUrl);
+
+    if (webUrl) {
+      dialogActionSlot.appendChild(createExternalLink(webUrl, 'Kunjungi Web', 'pill pill-outline card-btn'));
+    }
+
+    if (repoUrl) {
       const link = document.createElement('a');
-      link.href = data.repoUrl;
+      link.href = repoUrl;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.className = 'pill pill-dark card-btn';
       link.textContent = data.repoLabel;
       dialogActionSlot.appendChild(link);
-    } else {
+    } else if (!webUrl) {
       const span = document.createElement('span');
       span.className = 'card-link-muted';
       span.textContent = data.repoLabel;
