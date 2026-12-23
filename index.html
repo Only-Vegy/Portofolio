@@ -208,89 +208,96 @@
         </div>
 
         <div class="about-grid">
-          <!-- Pendidikan Card -->
-          <article class="info-card reveal">
-            <span class="card-kicker">Pendidikan</span>
-            <h3 class="info-card-title">Universitas Bangka Belitung</h3>
+          <!-- Pendidikan -->
+          <article class="edu-panel reveal">
+            <div class="edu-top">
+              <span class="about-label">Pendidikan</span>
+              <!-- <span class="edu-status">Mahasiswa Aktif S1</span> -->
+            </div>
+
+            <h3 class="edu-university">Universitas Bangka Belitung</h3>
             <p class="edu-major">Teknologi Informasi</p>
 
-            <dl class="edu-meta-list">
-              <div class="edu-meta-item">
-                <dt class="edu-meta-label">Periode Studi</dt>
-                <dd class="edu-meta-value">2024 – Sekarang</dd>
+            <dl class="edu-facts">
+              <div class="edu-fact">
+                <dt>Periode Studi</dt>
+                <dd class="edu-fact-period">2024 - Sekarang</dd>
               </div>
-              <div class="edu-meta-item">
-                <dt class="edu-meta-label">Akademik</dt>
-                <dd class="edu-meta-value">Mahasiswa Aktif S1</dd>
-              </div>
-              <div class="edu-meta-item">
-                <dt class="edu-meta-label">Fokus &amp; Kegiatan</dt>
-                <dd class="edu-meta-value">Full-Stack Web &amp; Android Dev</dd>
+              <div class="edu-fact">
+                <dt>Fokus &amp; Kegiatan</dt>
+                <dd>Full-Stack Web &amp; Android Dev</dd>
               </div>
             </dl>
 
-            <div class="academic-focus">
-              <h4 class="academic-focus-title">Pengalaman Organisasi</h4>
-              <ul class="academic-focus-list">
-                <li>Anggota Departemen KOMINFO HMTI UBB 2025</li>
-                <li>Anggota Departemen PSDM HMTI UBB 2026</li>
-              </ul>
+            <div class="edu-timeline">
+              <h4 class="edu-timeline-title">Pengalaman Organisasi</h4>
+              <ol class="edu-timeline-list">
+                <li>
+                  <span class="edu-timeline-year">2025</span>
+                  <span class="edu-timeline-role">Anggota Departemen KOMINFO HMTI UBB</span>
+                </li>
+                <li>
+                  <span class="edu-timeline-year">2026</span>
+                  <span class="edu-timeline-role">Anggota Departemen PSDM HMTI UBB</span>
+                </li>
+              </ol>
             </div>
           </article>
 
-          <!-- Keahlian Utama Card -->
-          <article class="info-card reveal" id="keahlian">
-            <span class="card-kicker">Keahlian Utama</span>
-            <h3 class="info-card-title">Teknologi &amp; <em>Metode</em></h3>
-
-            <div class="skills-groups">
-              <div>
-                <h4 class="skill-group-label">Development</h4>
-                <ul class="tag-row">
-                  <li class="mini-tag">PHP Native</li>
-                  <li class="mini-tag">Kotlin</li>
-                  <li class="mini-tag">Java</li>
-                  <li class="mini-tag">JavaScript</li>
-                  <li class="mini-tag">HTML5</li>
-                  <li class="mini-tag">CSS3</li>
-                  <li class="mini-tag">Jetpack Compose</li>
-                </ul>
-              </div>
-
-              <div>
-                <h4 class="skill-group-label">Database &amp; Server</h4>
-                <ul class="tag-row">
-                  <li class="mini-tag">MySQL</li>
-                  <li class="mini-tag">MariaDB</li>
-                  <li class="mini-tag">Ubuntu</li>
-                  <li class="mini-tag">Nginx</li>
-                  <li class="mini-tag">XAMPP</li>
-                  <li class="mini-tag">Git/GitHub</li>
-                </ul>
-              </div>
-
-              <div>
-                <h4 class="skill-group-label">AI &amp; Workflow</h4>
-                <ul class="tag-row">
-                  <li class="mini-tag">AI-Assisted Development</li>
-                  <li class="mini-tag">AI Agent Configuration</li>
-                  <li class="mini-tag">Antigravity IDE</li>
-                  <li class="mini-tag">OpenCode</li>
-                </ul>
-              </div>
-
-              <div>
-                <h4 class="skill-group-label">Design &amp; Testing</h4>
-                <ul class="tag-row">
-                  <li class="mini-tag">UI/UX Design</li>
-                  <li class="mini-tag">Figma</li>
-                  <li class="mini-tag">Draw.io</li>
-                  <li class="mini-tag">Canva</li>
-                  <li class="mini-tag">Black-Box Testing</li>
-                  <li class="mini-tag">UAT (Quality Control)</li>
-                </ul>
-              </div>
+          <!-- Keahlian -->
+          <article class="skills-panel reveal" id="keahlian">
+            <div class="skills-head">
+              <span class="about-label">Keahlian</span>
+              <h3 class="skills-title">Teknologi &amp; <em>Metode</em></h3>
             </div>
+
+            <dl class="skills-ledger">
+              <div class="skill-row">
+                <dt class="skill-row-label">Development</dt>
+                <dd class="skill-row-list">
+                  <span>PHP Native</span>
+                  <span>Kotlin</span>
+                  <span>Java</span>
+                  <span>JavaScript</span>
+                  <span>HTML5</span>
+                  <span>CSS3</span>
+                  <span>Jetpack Compose</span>
+                </dd>
+              </div>
+
+              <div class="skill-row">
+                <dt class="skill-row-label">Database &amp; Server</dt>
+                <dd class="skill-row-list">
+                  <span>MySQL</span>
+                  <span>MariaDB</span>
+                  <span>Ubuntu</span>
+                  <span>Nginx</span>
+                  <span>XAMPP</span>
+                  <span>Git/GitHub</span>
+                </dd>
+              </div>
+
+              <div class="skill-row">
+                <dt class="skill-row-label">AI &amp; Workflow</dt>
+                <dd class="skill-row-list">
+                  <span>AI-Assisted Development</span>
+                  <span>AI Agent Configuration</span>
+                  <span>Antigravity IDE</span>
+                  <span>OpenCode</span>
+                </dd>
+              </div>
+
+              <div class="skill-row">
+                <dt class="skill-row-label">Design &amp; Testing</dt>
+                <dd class="skill-row-list">
+                  <span>UI/UX Design</span>
+                  <span>Figma</span>
+                  <span>Draw.io</span>
+                  <span>Canva</span>
+                  <span>Black-Box Testing</span>
+                </dd>
+              </div>
+            </dl>
           </article>
         </div>
       </div>
@@ -767,7 +774,7 @@
         </div>
 
         <footer class="site-footer">
-          <p class="footer-signoff">Terima kasih — Vegy</p>
+          <p class="footer-signoff">Terima kasih - Vegy</p>
           <p>&copy; 2026 Vegy. Seluruh hak cipta dilindungi.</p>
         </footer>
       </div>
