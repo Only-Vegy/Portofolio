@@ -651,7 +651,7 @@ div[id="keahlian"] {
 
 .showcase-track {
   position: relative;
-  width: min(48%, 520px);
+  width: min(54%, 580px);
   aspect-ratio: 16 / 10;
   margin-inline: auto;
   transform-style: preserve-3d;
@@ -2074,7 +2074,7 @@ dialog.project-dialog::backdrop {
   }
 
   .showcase-track {
-    width: 58%;
+    width: 62%;
   }
 
   .showcase-card[data-pos="1"] {

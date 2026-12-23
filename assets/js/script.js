@@ -24,7 +24,7 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      images: ['assets/img/highlight-hmpwk.jpeg', 'assets/img/hmpwkweb/hmpwk1.png','assets/img/hmpwkweb/hmpwk2.png','assets/img/hmpwkweb/hmpwk3.png','assets/img/hmpwkweb/hmpwk4.png'],
+      images: ['assets/img/highlight-hmpwk.webp', 'assets/img/hmpwkweb/hmpwk1.webp','assets/img/hmpwkweb/hmpwk2.webp','assets/img/hmpwkweb/hmpwk3.webp','assets/img/hmpwkweb/hmpwk4.webp'],
       imageHint: 'PROJECTS[\'01\'].images (1–5 gambar), mis. assets/img/proyek-01-hmpwk.jpeg (1280×800 px)',
       repoUrl: 'https://github.com/Only-Vegy/hmpwk-system.git',
       repoLabel: 'Buka GitHub ↗',
@@ -40,7 +40,7 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      images: ['assets/img/highlight-sipencak.jpeg'],
+      images: ['assets/img/highlight-sipencak.webp'],
       imageHint: 'Isi PROJECTS[\'02\'].images (1–5 gambar), mis. assets/img/proyek-02-sipencak.jpeg (1280×800 px)',
       repoUrl: 'https://github.com/Only-Vegy/TugasBesarKelompok7.git',
       repoLabel: 'Buka GitHub ↗',
@@ -56,7 +56,7 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      images: ['assets/img/citraweb/citraweb1.jpeg','assets/img/citraweb/citraweb2.png','assets/img/citraweb/citraweb3.png','assets/img/citraweb/citraweb4.png','assets/img/citraweb/citraweb5.png'],
+      images: ['assets/img/citraweb/citraweb1.webp','assets/img/citraweb/citraweb2.webp','assets/img/citraweb/citraweb3.webp','assets/img/citraweb/citraweb4.webp','assets/img/citraweb/citraweb5.webp'],
       imageHint: 'Isi PROJECTS[\'03\'].images (1–5 gambar), mis. assets/img/proyek-03-citra.jpeg (1280×800 px)',
       repoUrl: 'https://github.com/Only-Vegy/CitraElektronik.git',
       repoLabel: 'Buka GitHub ↗',
@@ -72,7 +72,7 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      images: ['assets/img/highlight-citra.jpeg', 'assets/img/citradeks/citradeks1.png','assets/img/citradeks/citradeks2.png','assets/img/citradeks/citradeks3.png','assets/img/citradeks/citradeks4.png'],
+      images: ['assets/img/highlight-citra.webp', 'assets/img/citradeks/citradeks1.webp','assets/img/citradeks/citradeks2.webp','assets/img/citradeks/citradeks3.webp','assets/img/citradeks/citradeks4.webp'],
       imageHint: 'Isi PROJECTS[\'04\'].images (1–5 gambar), mis. assets/img/proyek-04-inventaris.jpg (1280×800 px)',
       repoUrl: 'https://github.com/Only-Vegy/CitraElektronik-Dekstop-App.git',
       repoLabel: 'Buka GitHub ↗',
@@ -88,7 +88,7 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      images: ['assets/img/kimiasik/kimiasik1.jpeg', 'assets/img/kimiasik/kimiasik2.png', 'assets/img/kimiasik/kimiasik3.png', 'assets/img/kimiasik/kimiasik4.png', 'assets/img/kimiasik/kimiasik5.png'], // isi 1–5 path, mis. ['assets/img/proyek-05-kimiasik.jpg']
+      images: ['assets/img/kimiasik/kimiasik1.webp', 'assets/img/kimiasik/kimiasik2.webp', 'assets/img/kimiasik/kimiasik3.webp', 'assets/img/kimiasik/kimiasik4.webp', 'assets/img/kimiasik/kimiasik5.webp'], // isi 1–5 path, mis. ['assets/img/proyek-05-kimiasik.jpg']
       imageHint: 'Isi PROJECTS[\'05\'].images (1–5 gambar), mis. assets/img/proyek-05-kimiasik.jpg (1280×800 px)',
       repoUrl: 'https://github.com/Only-Vegy/KimiAsik.git',
       repoLabel: 'Buka GitHub ↗',
@@ -104,7 +104,7 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      images: ['assets/img/hmpwkuiux/uihmpwk1.jpeg', 'assets/img/hmpwkuiux/uihmpwk2.png', 'assets/img/hmpwkuiux/uihmpwk3.png', 'assets/img/hmpwkuiux/uihmpwk4.png', 'assets/img/hmpwkuiux/uihmpwk5.png'], // isi 1–5 path, mis. ['assets/img/proyek-06-uiux-hmpwk.jpg']
+      images: ['assets/img/hmpwkuiux/uihmpwk1.webp', 'assets/img/hmpwkuiux/uihmpwk2.webp', 'assets/img/hmpwkuiux/uihmpwk3.webp', 'assets/img/hmpwkuiux/uihmpwk4.webp', 'assets/img/hmpwkuiux/uihmpwk5.webp'], // isi 1–5 path, mis. ['assets/img/proyek-06-uiux-hmpwk.jpg']
       imageHint: 'Isi PROJECTS[\'06\'].images (1–5 gambar), mis. assets/img/proyek-06-uiux-hmpwk.jpg (1280×800 px)',
       repoUrl: 'https://www.figma.com/proto/ztrz1y9jgQ8zXQjOctDpIo/Untitled?node-id=0-1&t=a5U6gR0uY0aPgUAf-1',
       repoLabel: 'Lihat Prototipe ↗',
@@ -120,7 +120,7 @@
       role: '[GANTI: Peran Anda]',
       year: '[GANTI: Tahun]',
       impact: '[GANTI: Hasil / Dampak]',
-      images: ['assets/img/mygriya/mygriya1.jpeg', 'assets/img/mygriya/mygriya2.png', 'assets/img/mygriya/mygriya3.png', 'assets/img/mygriya/mygriya4.png', 'assets/img/mygriya/mygriya5.png'], // isi 1–5 path, mis. ['assets/img/proyek-07-mygriya.jpg']
+      images: ['assets/img/mygriya/mygriya1.webp', 'assets/img/mygriya/mygriya2.webp', 'assets/img/mygriya/mygriya3.webp', 'assets/img/mygriya/mygriya4.webp', 'assets/img/mygriya/mygriya5.webp'], // isi 1–5 path, mis. ['assets/img/proyek-07-mygriya.jpg']
       imageHint: 'Isi PROJECTS[\'07\'].images (1–5 gambar), mis. assets/img/proyek-07-mygriya.jpg (1280×800 px)',
       repoUrl: 'https://www.figma.com/proto/v72zno82Ly4rrEw2FSePvC/Proyek-RPL-PW-1234?node-id=1-41&t=JtfvcB29MAl2xdfh-1',
       repoLabel: 'Lihat Prototipe ↗',
@@ -565,6 +565,12 @@
       cardEl.className = 'dialog-deck-card';
       const img = createProjectImage(data, src);
       img.alt = `Gambar ${index + 1} dari ${images.length} — ${data.title}`;
+      if (index === 0) {
+        img.loading = 'eager';
+        img.fetchPriority = 'high';
+      } else {
+        img.loading = 'lazy';
+      }
       img.addEventListener('error', () => {
         cardEl.remove();
         syncDialogDeck(deck, data);
