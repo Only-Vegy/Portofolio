@@ -585,21 +585,6 @@ div[id="keahlian"] {
   letter-spacing: 0.01em;
 }
 
-.placeholder-overlay {
-  width: 100%;
-  height: 100%;
-  border: 1.5px dashed var(--border-strong);
-  border-radius: calc(var(--radius-lg) - 8px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 20px;
-  gap: 10px;
-  color: var(--text-muted);
-}
-
 .placeholder-icon {
   width: 48px;
   height: 48px;
@@ -624,12 +609,6 @@ div[id="keahlian"] {
   color: var(--text-primary);
   line-height: 1.4;
   letter-spacing: 0.01em;
-}
-
-.placeholder-hint {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  line-height: 1.4;
 }
 
 /* Signature Dark Charcoal Showcase Bar (Echoing Reference Image) */
@@ -1082,9 +1061,8 @@ div[id="keahlian"] {
   transform: scale(1.02);
 }
 
-/* Saat gambar proyek berhasil dimuat, sembunyikan wireframe & placeholder */
-.mockup-frame.has-image .wf-scene,
-.mockup-frame.has-image .placeholder-overlay {
+/* Saat gambar proyek berhasil dimuat, sembunyikan wireframe */
+.mockup-frame.has-image .wf-scene {
   display: none;
 }
 
@@ -1349,28 +1327,6 @@ div[id="keahlian"] {
   height: 14px;
   border-radius: 99px;
   background-color: #DCDCDC;
-}
-
-/* Foreground Placeholder Chip inside Mockup Frame */
-.mockup-frame .placeholder-overlay {
-  position: relative;
-  z-index: 2;
-  width: auto;
-  height: auto;
-  max-width: 90%;
-  padding: 12px 18px;
-  background-color: rgba(255, 255, 255, 0.94);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-sm);
-  gap: 4px;
-}
-
-.mockup-frame .placeholder-label {
-  font-size: 0.78125rem;
-}
-
-.mockup-frame .placeholder-hint {
-  font-size: 0.71875rem;
 }
 
 /* Project Card Body */
@@ -1772,8 +1728,7 @@ dialog.project-dialog::backdrop {
 }
 
 .dialog-preview.has-image .placeholder-icon,
-.dialog-preview.has-image .placeholder-label,
-.dialog-preview.has-image .placeholder-hint {
+.dialog-preview.has-image .placeholder-label {
   display: none;
 }
 

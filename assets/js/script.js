@@ -21,11 +21,10 @@
       description: 'Aplikasi web modular untuk digitalisasi administrasi dan publikasi Himpunan Mahasiswa Perencanaan Wilayah dan Kota Universitas Bangka Belitung dengan 4 hak akses (Non-Anggota, Anggota, Sekretaris, dan Kominfo/Pupdok). Melakukan deployment ke Linux VPS (Ubuntu 24.04) dengan Nginx, PHP 8.3-FPM, MySQL, UFW firewall, serta pengelolaan domain via SSH & cPanel.',
       tagsLabel: 'Tech Stack',
       tags: ['PHP Native', 'MySQL', 'HTML5', 'CSS3', 'JavaScript', 'Ubuntu 24.04', 'Nginx', 'UFW'],
-      role: '[GANTI: Peran Anda]',
-      year: '[GANTI: Tahun]',
-      impact: '[GANTI: Hasil / Dampak]',
+      role: '',
+      year: '',
+      impact: '',
       images: ['assets/img/highlight-hmpwk.webp', 'assets/img/hmpwkweb/hmpwk1.webp','assets/img/hmpwkweb/hmpwk2.webp','assets/img/hmpwkweb/hmpwk3.webp','assets/img/hmpwkweb/hmpwk4.webp'],
-      imageHint: 'PROJECTS[\'01\'].images (1–5 gambar), mis. assets/img/proyek-01-hmpwk.jpeg (1280×800 px)',
       repoUrl: 'https://github.com/Only-Vegy/hmpwk-system.git',
       repoLabel: 'Buka GitHub ↗',
       webUrl: 'https://hmpwkubb.web.id/hmpwk-system/modules/public/beranda.php'
@@ -37,11 +36,10 @@
       description: 'Aplikasi mobile Android untuk pencatatan administrasi KUA (data penghulu, jadwal pernikahan, dan bimbingan pranikah) yang terintegrasi dengan REST API backend.',
       tagsLabel: 'Tech Stack',
       tags: ['Kotlin', 'Jetpack Compose', 'MVVM', 'Retrofit', 'PHP Native', 'MySQL (db_kua)'],
-      role: '[GANTI: Peran Anda]',
-      year: '[GANTI: Tahun]',
-      impact: '[GANTI: Hasil / Dampak]',
+      role: '',
+      year: '',
+      impact: '',
       images: ['assets/img/highlight-sipencak.webp'],
-      imageHint: 'Isi PROJECTS[\'02\'].images (1–5 gambar), mis. assets/img/proyek-02-sipencak.jpeg (1280×800 px)',
       repoUrl: 'https://github.com/Only-Vegy/TugasBesarKelompok7.git',
       repoLabel: 'Buka GitHub ↗',
       webUrl: ''
@@ -53,11 +51,10 @@
       description: 'Website e-commerce toko elektronik dengan katalog produk, slider promosi, fitur unggah bukti pembayaran QRIS, dan dashboard admin untuk CRUD produk serta verifikasi pesanan.',
       tagsLabel: 'Tech Stack',
       tags: ['PHP Native', 'MySQL', 'HTML5', 'CSS3', 'JavaScript'],
-      role: '[GANTI: Peran Anda]',
-      year: '[GANTI: Tahun]',
-      impact: '[GANTI: Hasil / Dampak]',
+      role: '',
+      year: '',
+      impact: '',
       images: ['assets/img/citraweb/citraweb1.webp','assets/img/citraweb/citraweb2.webp','assets/img/citraweb/citraweb3.webp','assets/img/citraweb/citraweb4.webp','assets/img/citraweb/citraweb5.webp'],
-      imageHint: 'Isi PROJECTS[\'03\'].images (1–5 gambar), mis. assets/img/proyek-03-citra.jpeg (1280×800 px)',
       repoUrl: 'https://github.com/Only-Vegy/CitraElektronik.git',
       repoLabel: 'Buka GitHub ↗',
       webUrl: ''
@@ -69,11 +66,10 @@
       description: 'Aplikasi desktop berbasis OOP untuk pengelolaan data master (Admin, Produk/Barang, Supplier) dan transaksi pembelian Citra Elektronik, dikemas menjadi file eksekusi Windows (.exe).',
       tagsLabel: 'Tech Stack',
       tags: ['Java', 'Java Swing', 'NetBeans GUI Builder', 'MVC/DAO', 'MySQL', 'Creator Pro'],
-      role: '[GANTI: Peran Anda]',
-      year: '[GANTI: Tahun]',
-      impact: '[GANTI: Hasil / Dampak]',
+      role: '',
+      year: '',
+      impact: '',
       images: ['assets/img/highlight-citra.webp', 'assets/img/citradeks/citradeks1.webp','assets/img/citradeks/citradeks2.webp','assets/img/citradeks/citradeks3.webp','assets/img/citradeks/citradeks4.webp'],
-      imageHint: 'Isi PROJECTS[\'04\'].images (1–5 gambar), mis. assets/img/proyek-04-inventaris.jpg (1280×800 px)',
       repoUrl: 'https://github.com/Only-Vegy/CitraElektronik-Dekstop-App.git',
       repoLabel: 'Buka GitHub ↗',
       webUrl: ''
@@ -85,11 +81,10 @@
       description: 'Website edukasi kimia interaktif berisi 5 modul materi, galeri visual 10 gambar, dan validasi form di sisi klien.',
       tagsLabel: 'Tech Stack',
       tags: ['HTML5', 'CSS3', 'JavaScript'],
-      role: '[GANTI: Peran Anda]',
-      year: '[GANTI: Tahun]',
-      impact: '[GANTI: Hasil / Dampak]',
+      role: '',
+      year: '',
+      impact: '',
       images: ['assets/img/kimiasik/kimiasik1.webp', 'assets/img/kimiasik/kimiasik2.webp', 'assets/img/kimiasik/kimiasik3.webp', 'assets/img/kimiasik/kimiasik4.webp', 'assets/img/kimiasik/kimiasik5.webp'], // isi 1–5 path, mis. ['assets/img/proyek-05-kimiasik.jpg']
-      imageHint: 'Isi PROJECTS[\'05\'].images (1–5 gambar), mis. assets/img/proyek-05-kimiasik.jpg (1280×800 px)',
       repoUrl: 'https://github.com/Only-Vegy/KimiAsik.git',
       repoLabel: 'Buka GitHub ↗',
       webUrl: ''
@@ -101,11 +96,10 @@
       description: 'Perancangan antarmuka dan alur pengguna untuk halaman publik, autentikasi, serta dashboard peran Anggota, Sekretaris, dan Kominfo agar navigasi informasi organisasi rapi dan mudah digunakan.',
       tagsLabel: 'Fokus',
       tags: ['Information Architecture', 'User Flow', 'Responsive UI Design'],
-      role: '[GANTI: Peran Anda]',
-      year: '[GANTI: Tahun]',
-      impact: '[GANTI: Hasil / Dampak]',
+      role: '',
+      year: '',
+      impact: '',
       images: ['assets/img/hmpwkuiux/uihmpwk1.webp', 'assets/img/hmpwkuiux/uihmpwk2.webp', 'assets/img/hmpwkuiux/uihmpwk3.webp', 'assets/img/hmpwkuiux/uihmpwk4.webp', 'assets/img/hmpwkuiux/uihmpwk5.webp'], // isi 1–5 path, mis. ['assets/img/proyek-06-uiux-hmpwk.jpg']
-      imageHint: 'Isi PROJECTS[\'06\'].images (1–5 gambar), mis. assets/img/proyek-06-uiux-hmpwk.jpg (1280×800 px)',
       repoUrl: 'https://www.figma.com/proto/ztrz1y9jgQ8zXQjOctDpIo/Untitled?node-id=0-1&t=a5U6gR0uY0aPgUAf-1',
       repoLabel: 'Lihat Prototipe ↗',
       webUrl: ''
@@ -117,11 +111,10 @@
       description: 'Perancangan pengalaman pengguna platform pencarian dan manajemen kos (MyGriya), berfokus pada kemudahan eksplorasi kamar, kejelasan informasi fasilitas dan harga, serta alur pemesanan yang intuitif.',
       tagsLabel: 'Fokus',
       tags: ['User Experience', 'Wireframing', 'UI Design'],
-      role: '[GANTI: Peran Anda]',
-      year: '[GANTI: Tahun]',
-      impact: '[GANTI: Hasil / Dampak]',
+      role: '',
+      year: '',
+      impact: '',
       images: ['assets/img/mygriya/mygriya1.webp', 'assets/img/mygriya/mygriya2.webp', 'assets/img/mygriya/mygriya3.webp', 'assets/img/mygriya/mygriya4.webp', 'assets/img/mygriya/mygriya5.webp'], // isi 1–5 path, mis. ['assets/img/proyek-07-mygriya.jpg']
-      imageHint: 'Isi PROJECTS[\'07\'].images (1–5 gambar), mis. assets/img/proyek-07-mygriya.jpg (1280×800 px)',
       repoUrl: 'https://www.figma.com/proto/v72zno82Ly4rrEw2FSePvC/Proyek-RPL-PW-1234?node-id=1-41&t=JtfvcB29MAl2xdfh-1',
       repoLabel: 'Lihat Prototipe ↗',
       webUrl: ''
@@ -133,13 +126,12 @@
       description: 'Pelaksanaan pengujian fungsional menggunakan metode Black-Box Testing pada keempat level pengguna serta validasi kesesuaian fitur terhadap kebutuhan organisasi melalui User Acceptance Testing (UAT).',
       tagsLabel: 'Metode',
       tags: ['Black-Box Testing', 'User Acceptance Testing (UAT)'],
-      role: '[GANTI: Peran Anda]',
-      year: '[GANTI: Tahun]',
-      impact: '[GANTI: Hasil / Dampak]',
+      role: '',
+      year: '',
+      impact: '',
       images: [], // isi 1–5 path, mis. ['assets/img/proyek-08-qc-hmpwk.jpg']
-      imageHint: 'Isi PROJECTS[\'08\'].images (1–5 gambar), mis. assets/img/proyek-08-qc-hmpwk.jpg (1280×800 px)',
       repoUrl: null,
-      repoLabel: '[GANTI: URL Dokumen Laporan QC]',
+      repoLabel: '',
       webUrl: ''
     }
   };
@@ -497,7 +489,7 @@
     }
   }
 
-  function renderDialogPlaceholder(hintText) {
+  function renderDialogPlaceholder() {
     if (!dialogPreview) return;
     dialogPreview.classList.remove('has-image');
     dialogPreview.innerHTML = '';
@@ -509,13 +501,9 @@
 
     const label = document.createElement('p');
     label.className = 'placeholder-label';
-    label.textContent = '[GANTI: Screenshot Detail Proyek]';
+    label.textContent = 'Pratinjau belum tersedia';
 
-    const hint = document.createElement('p');
-    hint.className = 'placeholder-hint';
-    hint.textContent = hintText;
-
-    dialogPreview.append(icon, label, hint);
+    dialogPreview.append(icon, label);
   }
 
   function syncDialogDeck(deck, data) {
@@ -528,7 +516,7 @@
 
     if (!cards.length) {
       dialogPreview.style.removeProperty('--stack-depth');
-      renderDialogPlaceholder(data.imageHint);
+      renderDialogPlaceholder();
       return;
     }
 
@@ -548,7 +536,7 @@
     const images = Array.isArray(data.images) ? data.images.slice(0, 5) : [];
     dialogPreview.style.removeProperty('--stack-depth');
     if (!images.length) {
-      renderDialogPlaceholder(data.imageHint);
+      renderDialogPlaceholder();
       return;
     }
 

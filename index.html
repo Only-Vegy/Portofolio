@@ -8,11 +8,10 @@
      - Simpan gambar di folder `assets/img/` (rasio disarankan 16:10, mis. 1280×800 px).
      - Buka `assets/js/script.js`, cari `const PROJECTS = {`.
      - Isi field `images` pada proyek terkait dengan array 1–5 path gambar, contoh:
-         images: ['assets/img/proyek-04-inventaris-1.jpeg', 'assets/img/proyek-04-inventaris-2.jpeg'],
+         images: ['assets/img/proyek-04-inventaris-1.webp', 'assets/img/proyek-04-inventaris-2.webp'],
        Gambar pertama dipakai untuk card proyek; semua gambar tampil bertumpuk di
        preview modal "Lihat Detail" dan bisa diklik untuk memutar kartu ke belakang.
-     - Biarkan `images: []` jika gambar belum tersedia (tampilan placeholder tetap muncul).
-     - Field `imageHint` hanya teks saran yang tampil saat gambar belum diisi.
+     - Biarkan `images: []` jika gambar belum tersedia (wireframe bawaan tetap tampil).
 
   2. DATA DETAIL PROYEK (MODAL POPUP):
      - Di `const PROJECTS = {` pada `assets/js/script.js`, lengkapi:
@@ -22,7 +21,7 @@
        otomatis muncul di kartu proyek & modal. Kosongkan `webUrl: ''` jika belum dihosting.
 
   3. GAMBAR LAIN (HERO & SHOWCASE):
-     - Foto profil  : assets/img/midnight.webp, assets/img/saya_hmti.webp, assets/img/profil-3.jpeg
+     - Foto profil  : assets/img/midnight.webp, assets/img/saya_hmti.webp, assets/img/saya_malam3.webp
                       (deck 3 kartu di hero; kartu yang gambarnya gagal dimuat otomatis disembunyikan)
      - Showcase 01  : assets/img/highlight-hmpwk.webp   (rasio 16:10)
      - Showcase 02  : assets/img/highlight-sipencak.webp
@@ -338,10 +337,6 @@
                 </div>
               </div>
               <!-- Gambar diisi otomatis dari PROJECTS[id].images[0] di assets/js/script.js -->
-              <div class="placeholder-overlay">
-                <p class="placeholder-label">Screenshot Proyek</p>
-                <p class="placeholder-hint">Rasio 16:10 · 1280×800 px</p>
-              </div>
             </div>
             <div class="project-body">
               <div class="project-meta-top">
@@ -396,10 +391,6 @@
                   </div>
                 </div>
               </div>
-              <div class="placeholder-overlay">
-                <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
-                <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (SIPENCAK)</p>
-              </div>
             </div>
             <div class="project-body">
               <div class="project-meta-top">
@@ -444,10 +435,6 @@
                     </div>
                   </div>
                 </div>
-              </div>
-              <div class="placeholder-overlay">
-                <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
-                <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (Citra Elektronik)</p>
               </div>
             </div>
             <div class="project-body">
@@ -494,10 +481,6 @@
                   </div>
                 </div>
               </div>
-              <div class="placeholder-overlay">
-                <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
-                <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (Java Swing)</p>
-              </div>
             </div>
             <div class="project-body">
               <div class="project-meta-top">
@@ -542,10 +525,6 @@
                     </div>
                   </div>
                 </div>
-              </div>
-              <div class="placeholder-overlay">
-                <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
-                <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (KimiAsik)</p>
               </div>
             </div>
             <div class="project-body">
@@ -594,10 +573,6 @@
                   </div>
                 </div>
               </div>
-              <div class="placeholder-overlay">
-                <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
-                <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (UI/UX HMPWK)</p>
-              </div>
             </div>
             <div class="project-body">
               <div class="project-meta-top">
@@ -643,10 +618,6 @@
                   </div>
                 </div>
               </div>
-              <div class="placeholder-overlay">
-                <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
-                <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (MyGriya)</p>
-              </div>
             </div>
             <div class="project-body">
               <div class="project-meta-top">
@@ -682,10 +653,6 @@
                   <div class="wf-qc-row"><span class="wf-qc-check"></span><span class="wf-qc-bar" style="width:74%;"></span><span class="wf-qc-badge"></span></div>
                 </div>
               </div>
-              <div class="placeholder-overlay">
-                <p class="placeholder-label">[GANTI: Mockup / Screenshot Proyek]</p>
-                <p class="placeholder-hint">Rasio 16:10 · 1280×800 px (Dokumen QC)</p>
-              </div>
             </div>
             <div class="project-body">
               <div class="project-meta-top">
@@ -703,7 +670,6 @@
               <div class="project-footer">
                 <div class="project-footer-inner">
                   <button type="button" class="pill pill-outline card-btn" data-open-modal="08">Lihat Detail</button>
-                  <span class="card-link-muted">[GANTI: Tautan Laporan]</span>
                 </div>
               </div>
             </div>
@@ -835,8 +801,7 @@
             <path d="m21 16-5-5-4 4-2-2-7 7"></path>
           </svg>
         </span>
-        <p class="placeholder-label">[GANTI: Screenshot Detail Proyek]</p>
-        <p class="placeholder-hint" id="dialog-image-hint">Rasio disarankan: 16:10 (1280×800 px)</p>
+        <p class="placeholder-label">Pratinjau belum tersedia</p>
       </div>
 
       <div>
@@ -847,15 +812,15 @@
       <dl class="dialog-editable-grid">
         <div class="dialog-meta-box">
           <dt>Peran</dt>
-          <dd id="dialog-role">[GANTI: Peran Anda]</dd>
+          <dd id="dialog-role">—</dd>
         </div>
         <div class="dialog-meta-box">
           <dt>Tahun</dt>
-          <dd id="dialog-year">[GANTI: Tahun]</dd>
+          <dd id="dialog-year">—</dd>
         </div>
         <div class="dialog-meta-box">
           <dt>Hasil / Dampak</dt>
-          <dd id="dialog-impact">[GANTI: Hasil / Dampak]</dd>
+          <dd id="dialog-impact">—</dd>
         </div>
       </dl>
 
