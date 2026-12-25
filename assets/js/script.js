@@ -861,7 +861,95 @@
   }
 
   // -----------------------------------------------------------------------
-  // 12. LIGHTWEIGHT REVEAL (Never leaves jumped-over elements hidden)
+  // 12. SCROLL PROGRESS BAR
+  // -----------------------------------------------------------------------
+  const scrollProgress = document.querySelector('.scroll-progress');
+
+  if (scrollProgress) {
+    let progressRafPending = false;
+
+    function updateScrollProgress() {
+      progressRafPending = false;
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      scrollProgress.style.setProperty('--scroll-progress', progress.toFixed(4));
+    }
+
+    function scheduleScrollProgress() {
+      if (progressRafPending) return;
+      progressRafPending = true;
+      requestAnimationFrame(updateScrollProgress);
+    }
+
+    window.addEventListener('scroll', scheduleScrollProgress, { passive: true });
+    window.addEventListener('resize', scheduleScrollProgress);
+    window.addEventListener('load', scheduleScrollProgress);
+    updateScrollProgress();
+  }
+
+  // -----------------------------------------------------------------------
+  // 12b. HERO PARALLAX (scroll-driven with smooth inertia, lighter on mobile)
+  // -----------------------------------------------------------------------
+  const heroSection = document.getElementById('hero');
+
+  if (heroSection) {
+    const heroMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let heroTarget = 0;
+    let heroCurrent = 0;
+    let heroLoopRunning = false;
+
+    function applyHeroParallax(value) {
+      if (value <= 0.0005) {
+        heroSection.style.removeProperty('--hero-scroll');
+      } else {
+        heroSection.style.setProperty('--hero-scroll', value.toFixed(4));
+      }
+    }
+
+    function heroParallaxTick() {
+      heroCurrent += (heroTarget - heroCurrent) * 0.1;
+
+      if (Math.abs(heroTarget - heroCurrent) < 0.0005) {
+        heroCurrent = heroTarget;
+      }
+
+      applyHeroParallax(heroCurrent);
+
+      if (heroCurrent !== heroTarget) {
+        requestAnimationFrame(heroParallaxTick);
+      } else {
+        heroLoopRunning = false;
+      }
+    }
+
+    function updateHeroParallax() {
+      if (heroMotionQuery.matches) {
+        heroTarget = 0;
+        heroCurrent = 0;
+        applyHeroParallax(0);
+        heroLoopRunning = false;
+        return;
+      }
+
+      const range = Math.max(window.innerHeight * 0.8, 1);
+      heroTarget = Math.min(1, Math.max(0, window.scrollY / range));
+
+      if (!heroLoopRunning) {
+        heroLoopRunning = true;
+        requestAnimationFrame(heroParallaxTick);
+      }
+    }
+
+    window.addEventListener('scroll', updateHeroParallax, { passive: true });
+    window.addEventListener('resize', updateHeroParallax);
+    window.addEventListener('load', updateHeroParallax);
+    heroMotionQuery.addEventListener('change', updateHeroParallax);
+    updateHeroParallax();
+  }
+
+  // -----------------------------------------------------------------------
+  // 13. LIGHTWEIGHT REVEAL (Never leaves jumped-over elements hidden)
   // -----------------------------------------------------------------------
   const revealItems = Array.from(document.querySelectorAll('.reveal'));
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

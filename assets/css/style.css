@@ -414,7 +414,7 @@ div[id="keahlian"] {
    ========================================================================== */
 .hero-section {
   position: relative;
-  padding: 44px 0 84px;
+  padding: 44px 0 132px;
   overflow-x: clip;
   background-color: var(--bg-canvas);
   /* Subtle diagonal sunlit window shadows matching the uploaded reference */
@@ -434,11 +434,122 @@ div[id="keahlian"] {
   align-items: center;
 }
 
+/* Hero entrance + parallax scroll */
+.hero-section {
+  --hero-copy-shift: 100px;
+  --hero-portrait-shift: 150px;
+  --hero-bar-shift: 120px;
+}
+
 .hero-copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
+  opacity: calc(1 - var(--hero-scroll, 0) * 0.45);
+  translate: 0 calc(var(--hero-scroll, 0) * var(--hero-copy-shift));
+  will-change: opacity, translate;
+}
+
+.hero-portrait-wrap {
+  translate: 0 calc(var(--hero-scroll, 0) * var(--hero-portrait-shift));
+  will-change: translate;
+}
+
+.showcase-bar {
+  translate: 0 calc(var(--hero-scroll, 0) * var(--hero-bar-shift));
+  will-change: translate;
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    --hero-copy-shift: 36px;
+    --hero-portrait-shift: 78px;
+    --hero-bar-shift: 56px;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes heroTitleReveal {
+  from {
+    opacity: 0;
+    translate: 0 0.35em;
+    clip-path: inset(-0.2em -0.2em 100% -0.2em);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(-0.2em -0.2em -0.2em -0.2em);
+  }
+}
+
+@keyframes heroSoftIn {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes heroBarIn {
+  from {
+    opacity: 0;
+    scale: 0.985;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy .eyebrow {
+    animation: heroFadeUp 0.65s var(--ease) both;
+    animation-delay: 0.05s;
+  }
+
+  .hero-title {
+    animation: heroTitleReveal 0.95s var(--ease) both;
+    animation-delay: 0.12s;
+  }
+
+  .hero-subtitle {
+    animation: heroFadeUp 0.7s var(--ease) both;
+    animation-delay: 0.3s;
+  }
+
+  .hero-cta {
+    animation: heroFadeUp 0.65s var(--ease) both;
+    animation-delay: 0.42s;
+  }
+
+  .hero-quick-row {
+    animation: heroFadeUp 0.65s var(--ease) both;
+    animation-delay: 0.52s;
+  }
+
+  .hero-portrait-wrap {
+    animation: heroSoftIn 0.9s var(--ease) both;
+    animation-delay: 0.28s;
+  }
+
+  .showcase-bar {
+    animation: heroBarIn 0.9s var(--ease) both;
+    animation-delay: 0.55s;
+  }
 }
 
 .hero-title {
@@ -888,6 +999,41 @@ div[id="keahlian"] {
   background-color: #FAF8F3;
   box-shadow: 0 10px 18px rgba(0, 0, 0, 0.38), 0 2px 4px rgba(0, 0, 0, 0.24);
   flex: 0 0 auto;
+}
+
+.edu-photo::before,
+.edu-photo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  pointer-events: none;
+}
+
+/* Pushpin: kepala pin */
+.edu-photo::before {
+  top: -17px;
+  width: 15px;
+  height: 15px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #FFFFFF 0%, #DDDDDD 22%, #9A9A9A 55%, #3A3A3A 100%);
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.5),
+    inset -2px -3px 4px rgba(0, 0, 0, 0.35),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.65);
+  z-index: 3;
+}
+
+/* Pushpin: jarum pin */
+.edu-photo::after {
+  top: -5px;
+  width: 3px;
+  height: 17px;
+  transform: translateX(-50%);
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(90deg, #2E2E2E 0%, #C4C4C4 50%, #3D3D3D 100%);
+  box-shadow: 1px 2px 2px rgba(0, 0, 0, 0.35);
+  z-index: 2;
 }
 
 .edu-photo img {
@@ -2266,21 +2412,205 @@ dialog.project-dialog::backdrop {
 /* ==========================================================================
    9. REVEAL ANIMATION (Progressive — never permanently hidden if JS fails)
    ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 200;
+  background: linear-gradient(90deg, var(--text-primary), #8C8C8C);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform;
+}
+
 .reveal {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
 }
 
 .js-ready .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+  translate: 0 22px;
+  transition: opacity 0.65s var(--ease), translate 0.8s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 .js-ready .reveal.is-in {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
 }
+
+/* Panel masuk dari kiri / kanan */
+.js-ready .reveal--left {
+  translate: -26px 0;
+}
+
+.js-ready .reveal--right {
+  translate: 26px 0;
+}
+
+.js-ready .reveal--left.is-in,
+.js-ready .reveal--right.is-in {
+  translate: 0 0;
+}
+
+/* Header section: parent tidak fade, child-nya stagger */
+.js-ready .about-header.reveal,
+.js-ready .works-head.reveal,
+.js-ready .contact-card.reveal,
+.js-ready .skills-panel.reveal {
+  opacity: 1;
+  translate: 0 0;
+  transition: none;
+}
+
+.js-ready .about-header .section-index,
+.js-ready .about-header .about-lead,
+.js-ready .works-head .section-index,
+.js-ready .works-head .project-count,
+.js-ready .contact-card .section-index,
+.js-ready .contact-card .contact-subtitle,
+.js-ready .skills-head {
+  opacity: 0;
+  translate: 0 14px;
+  transition: opacity 0.55s var(--ease), translate 0.7s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-ready .about-header.is-in .section-index,
+.js-ready .about-header.is-in .about-lead,
+.js-ready .works-head.is-in .section-index,
+.js-ready .works-head.is-in .project-count,
+.js-ready .contact-card.is-in .section-index,
+.js-ready .contact-card.is-in .contact-subtitle,
+.js-ready .skills-panel.is-in .skills-head {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Judul section: mask reveal dari bawah */
+.js-ready .about-header .section-title,
+.js-ready .works-head .section-title,
+.js-ready .contact-card .contact-title {
+  opacity: 0;
+  translate: 0 0.35em;
+  clip-path: inset(-0.2em -0.2em 100% -0.2em);
+  transition: opacity 0.45s var(--ease), translate 0.85s var(--ease), clip-path 0.95s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-ready .about-header.is-in .section-title,
+.js-ready .works-head.is-in .section-title,
+.js-ready .contact-card.is-in .contact-title {
+  opacity: 1;
+  translate: 0 0;
+  clip-path: inset(-0.2em -0.2em -0.2em -0.2em);
+}
+
+.about-header .section-title,
+.works-head .section-title,
+.contact-card .contact-title {
+  --reveal-delay: 80ms;
+}
+
+.about-header .about-lead,
+.works-head .project-count,
+.contact-card .contact-subtitle {
+  --reveal-delay: 180ms;
+}
+
+/* Timeline pendidikan */
+.js-ready .edu-flip .edu-timeline-list li {
+  opacity: 0;
+  translate: 0 10px;
+  transition: opacity 0.5s var(--ease), translate 0.6s var(--ease);
+}
+
+.js-ready .edu-flip.is-in .edu-timeline-list li {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.js-ready .edu-flip .edu-timeline-list li:nth-child(1) {
+  transition-delay: 420ms;
+}
+
+.js-ready .edu-flip .edu-timeline-list li:nth-child(2) {
+  transition-delay: 520ms;
+}
+
+/* Baris keahlian stagger */
+.js-ready .skills-panel .skill-row {
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity 0.55s var(--ease), translate 0.7s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-ready .skills-panel.is-in .skill-row {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.skills-panel .skill-row:nth-child(1) { --reveal-delay: 80ms; }
+.skills-panel .skill-row:nth-child(2) { --reveal-delay: 160ms; }
+.skills-panel .skill-row:nth-child(3) { --reveal-delay: 240ms; }
+.skills-panel .skill-row:nth-child(4) { --reveal-delay: 320ms; }
+
+/* Card proyek: stagger + clip reveal gambar */
+.js-ready .projects-grid .project-card.reveal {
+  opacity: 0;
+  translate: 0 28px;
+  scale: 0.985;
+  transition:
+    opacity 0.65s var(--ease),
+    translate 0.8s var(--ease),
+    scale 0.8s var(--ease),
+    transform var(--t-med),
+    border-color var(--t-med),
+    box-shadow var(--t-med);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-ready .projects-grid .project-card.reveal.is-in {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+.projects-grid .project-card:nth-child(odd) { --reveal-delay: 0ms; }
+.projects-grid .project-card:nth-child(even) { --reveal-delay: 110ms; }
+
+.js-ready .project-card.reveal .mockup-frame {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.9s var(--ease);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 120ms);
+}
+
+.js-ready .project-card.reveal.is-in .mockup-frame {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Pill kontak stagger */
+.js-ready .contact-card .contact-pills > * {
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity 0.5s var(--ease), translate 0.65s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-ready .contact-card.is-in .contact-pills > * {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.contact-card .contact-pills > *:nth-child(1) { --reveal-delay: 260ms; }
+.contact-card .contact-pills > *:nth-child(2) { --reveal-delay: 340ms; }
+.contact-card .contact-pills > *:nth-child(3) { --reveal-delay: 420ms; }
+.contact-card .contact-pills > *:nth-child(4) { --reveal-delay: 500ms; }
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -2293,9 +2623,12 @@ dialog.project-dialog::backdrop {
     transition-duration: 0.01ms !important;
   }
 
-  .js-ready .reveal {
-    opacity: 1;
-    transform: none;
+  .js-ready .reveal,
+  .js-ready .reveal * {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    clip-path: none !important;
   }
 }
 
@@ -2368,7 +2701,7 @@ dialog.project-dialog::backdrop {
   }
 
   .hero-section {
-    padding: 32px 0 60px;
+    padding: 32px 0 84px;
   }
 
   .hero-grid {

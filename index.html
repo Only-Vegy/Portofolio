@@ -47,6 +47,7 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- ========================================================================
        STICKY TOP HEADER — Solid matte background + Dark Charcoal Pill Nav
@@ -210,7 +211,7 @@
         <div class="about-grid">
           <!-- Pendidikan -->
           <!-- Pendidikan: kartu flip (klik untuk melihat foto) -->
-          <div class="edu-flip reveal" role="button" tabindex="0" aria-pressed="false" aria-label="Card Pendidikan, klik untuk melihat foto">
+          <div class="edu-flip reveal reveal--left" role="button" tabindex="0" aria-pressed="false" aria-label="Card Pendidikan, klik untuk melihat foto">
             <div class="edu-flip-inner">
               <article class="edu-panel edu-face edu-face--front">
                 <div class="edu-top">
@@ -277,7 +278,7 @@
           </div>
 
           <!-- Keahlian -->
-          <article class="skills-panel reveal" id="keahlian">
+          <article class="skills-panel reveal reveal--right" id="keahlian">
             <div class="skills-head">
               <span class="about-label">Keahlian</span>
               <h3 class="skills-title">Teknologi &amp; <em>Metode</em></h3>
@@ -804,7 +805,7 @@
           </div>
         </div>
 
-        <footer class="site-footer">
+        <footer class="site-footer reveal">
           <p class="footer-signoff">Terima kasih - Vegy</p>
           <p>&copy; 2026 Vegy. Seluruh hak cipta dilindungi.</p>
         </footer>
