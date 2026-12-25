@@ -793,6 +793,9 @@ div[id="keahlian"] {
   border-radius: var(--radius-xl);
   cursor: pointer;
   outline: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: manipulation;
 }
 
 .edu-flip:focus-visible {
