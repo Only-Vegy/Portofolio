@@ -40,7 +40,8 @@
   /* Elevation — Restrained architectural shadows */
   --shadow-pill: 0 2px 6px rgba(0, 0, 0, 0.12);
   --shadow-showcase: 0 24px 48px -22px rgba(0, 0, 0, 0.30);
-  --shadow-card-hover: 0 14px 28px -18px rgba(0, 0, 0, 0.16);
+  --shadow-card: 0 10px 24px -16px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 18px 32px -18px rgba(0, 0, 0, 0.20), 0 4px 10px rgba(0, 0, 0, 0.05);
   --shadow-dialog: 0 28px 64px -20px rgba(0, 0, 0, 0.36);
 
   /* Layout & Motion */
@@ -784,7 +785,41 @@ div[id="keahlian"] {
   color: var(--text-muted);
 }
 
-/* Pendidikan — dark editorial panel */
+/* Pendidikan — kartu flip 3D (depan: info, belakang: 3 foto) */
+.edu-flip {
+  position: relative;
+  min-width: 0;
+  perspective: 1600px;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  outline: none;
+}
+
+.edu-flip:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 4px;
+}
+
+.edu-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.75s var(--ease);
+}
+
+.edu-flip-hint {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: var(--text-on-dark-muted);
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+.edu-flip.is-flipped .edu-flip-inner {
+  transform: rotateY(180deg);
+}
+
 .edu-panel {
   background-color: var(--surface-dark);
   color: var(--text-on-dark);
@@ -792,6 +827,111 @@ div[id="keahlian"] {
   padding: clamp(26px, 3vw, 38px);
   display: flex;
   flex-direction: column;
+}
+
+.edu-face {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.edu-face--front {
+  position: relative;
+  z-index: 2;
+}
+
+.edu-face--back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: rotateY(180deg);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.edu-flip.is-flipped .edu-face--front {
+  pointer-events: none;
+}
+
+.edu-flip.is-flipped .edu-face--back {
+  pointer-events: auto;
+}
+
+.edu-back-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.edu-back-hint {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.72rem;
+  color: var(--text-on-dark-muted);
+}
+
+.edu-photo-stack {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 8px;
+}
+
+.edu-photo {
+  position: absolute;
+  width: clamp(126px, 46%, 176px);
+  margin: 0;
+  padding: 6px 6px 3px;
+  background-color: #FAF8F3;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.38), 0 2px 4px rgba(0, 0, 0, 0.24);
+  flex: 0 0 auto;
+}
+
+.edu-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: #DDD;
+  pointer-events: none;
+  user-select: none;
+}
+
+.edu-photo figcaption {
+  padding-top: 3px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.62rem;
+  line-height: 1.2;
+  color: #4A4640;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edu-photo--1 {
+  left: 1%;
+  top: 8%;
+  transform: rotate(-4deg);
+}
+
+.edu-photo--2 {
+  right: 1%;
+  top: 11%;
+  transform: rotate(3.5deg);
+}
+
+.edu-photo--3 {
+  left: 1%;
+  top: 56%;
+  transform: rotate(3deg);
+}
+
+.edu-photo--4 {
+  right: 1%;
+  top: 53%;
+  transform: rotate(-3.5deg);
 }
 
 .edu-panel .about-label {
@@ -1119,11 +1259,12 @@ div[id="keahlian"] {
 .project-card {
   min-width: 0;
   background-color: var(--bg-primary);
-  border: 1px solid var(--border-hairline);
+  border: 1px solid #C9C9C9;
   border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  box-shadow: var(--shadow-card);
   transition: transform var(--t-med), border-color var(--t-med), box-shadow var(--t-med), opacity var(--t-fast);
 }
 

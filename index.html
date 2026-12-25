@@ -209,40 +209,72 @@
 
         <div class="about-grid">
           <!-- Pendidikan -->
-          <article class="edu-panel reveal">
-            <div class="edu-top">
-              <span class="about-label">Pendidikan</span>
-              <!-- <span class="edu-status">Mahasiswa Aktif S1</span> -->
-            </div>
+          <!-- Pendidikan: kartu flip (klik untuk melihat foto) -->
+          <div class="edu-flip reveal" role="button" tabindex="0" aria-pressed="false" aria-label="Card Pendidikan, klik untuk melihat foto">
+            <div class="edu-flip-inner">
+              <article class="edu-panel edu-face edu-face--front">
+                <div class="edu-top">
+                  <span class="about-label">Pendidikan</span>
+                  <span class="edu-flip-hint" aria-hidden="true">Klik me</span>
+                  <!-- <span class="edu-status">Mahasiswa Aktif S1</span> -->
+                </div>
 
-            <h3 class="edu-university">Universitas Bangka Belitung</h3>
-            <p class="edu-major">Teknologi Informasi</p>
+                <h3 class="edu-university">Universitas Bangka Belitung</h3>
+                <p class="edu-major">Teknologi Informasi</p>
 
-            <dl class="edu-facts">
-              <div class="edu-fact">
-                <dt>Periode Studi</dt>
-                <dd class="edu-fact-period">2024 - Sekarang</dd>
+                <dl class="edu-facts">
+                  <div class="edu-fact">
+                    <dt>Periode Studi</dt>
+                    <dd class="edu-fact-period">2024 - Sekarang</dd>
+                  </div>
+                  <div class="edu-fact">
+                    <dt>Fokus &amp; Kegiatan</dt>
+                    <dd>Full-Stack Web &amp; Android Dev</dd>
+                  </div>
+                </dl>
+
+                <div class="edu-timeline">
+                  <h4 class="edu-timeline-title">Pengalaman Organisasi</h4>
+                  <ol class="edu-timeline-list">
+                    <li>
+                      <span class="edu-timeline-year">2025</span>
+                      <span class="edu-timeline-role">Anggota Departemen KOMINFO HMTI UBB</span>
+                    </li>
+                    <li>
+                      <span class="edu-timeline-year">2026</span>
+                      <span class="edu-timeline-role">Anggota Departemen PSDM HMTI UBB</span>
+                    </li>
+                  </ol>
+                </div>
+              </article>
+
+              <div class="edu-panel edu-face edu-face--back" aria-hidden="true">
+                <div class="edu-back-head">
+                  <span class="about-label">Galeri</span>
+                  <span class="edu-flip-hint" aria-hidden="true">Klik me</span>
+                </div>
+
+                <div class="edu-photo-stack">
+                  <figure class="edu-photo edu-photo--1">
+                    <img src="assets/img/midnight.webp" alt="Foto kegiatan 1" loading="lazy" decoding="async" draggable="false">
+                    <figcaption>Momen 01</figcaption>
+                  </figure>
+                  <figure class="edu-photo edu-photo--2">
+                    <img src="assets/img/saya_hmti.webp" alt="Foto kegiatan 2" loading="lazy" decoding="async" draggable="false">
+                    <figcaption>Momen 02</figcaption>
+                  </figure>
+                  <figure class="edu-photo edu-photo--3">
+                    <img src="assets/img/saya_malam3.webp" alt="Foto kegiatan 3" loading="lazy" decoding="async" draggable="false">
+                    <figcaption>Momen 03</figcaption>
+                  </figure>
+                  <figure class="edu-photo edu-photo--4">
+                    <img src="assets/img/hmpwktest/test4.webp" alt="Foto kegiatan 4" loading="lazy" decoding="async" draggable="false">
+                    <figcaption>Momen 04</figcaption>
+                  </figure>
+                </div>
               </div>
-              <div class="edu-fact">
-                <dt>Fokus &amp; Kegiatan</dt>
-                <dd>Full-Stack Web &amp; Android Dev</dd>
-              </div>
-            </dl>
-
-            <div class="edu-timeline">
-              <h4 class="edu-timeline-title">Pengalaman Organisasi</h4>
-              <ol class="edu-timeline-list">
-                <li>
-                  <span class="edu-timeline-year">2025</span>
-                  <span class="edu-timeline-role">Anggota Departemen KOMINFO HMTI UBB</span>
-                </li>
-                <li>
-                  <span class="edu-timeline-year">2026</span>
-                  <span class="edu-timeline-role">Anggota Departemen PSDM HMTI UBB</span>
-                </li>
-              </ol>
             </div>
-          </article>
+          </div>
 
           <!-- Keahlian -->
           <article class="skills-panel reveal" id="keahlian">

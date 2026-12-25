@@ -829,7 +829,39 @@
   }
 
   // -----------------------------------------------------------------------
-  // 11. LIGHTWEIGHT REVEAL (Never leaves jumped-over elements hidden)
+  // 11. EDU FLIP CARD — klik card Pendidikan untuk melihat 3 foto
+  // -----------------------------------------------------------------------
+  const eduFlip = document.querySelector('.edu-flip');
+
+  if (eduFlip) {
+    const eduFront = eduFlip.querySelector('.edu-face--front');
+    const eduBack = eduFlip.querySelector('.edu-face--back');
+
+    function setEduFlipped(flipped) {
+      eduFlip.classList.toggle('is-flipped', flipped);
+      eduFlip.setAttribute('aria-pressed', String(flipped));
+      if (eduFront) eduFront.setAttribute('aria-hidden', String(flipped));
+      if (eduBack) eduBack.setAttribute('aria-hidden', String(!flipped));
+    }
+
+    eduFlip.addEventListener('click', () => {
+      setEduFlipped(!eduFlip.classList.contains('is-flipped'));
+    });
+
+    eduFlip.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        setEduFlipped(!eduFlip.classList.contains('is-flipped'));
+      } else if (event.key === 'Escape' && eduFlip.classList.contains('is-flipped')) {
+        setEduFlipped(false);
+      }
+    });
+
+    setEduFlipped(false);
+  }
+
+  // -----------------------------------------------------------------------
+  // 12. LIGHTWEIGHT REVEAL (Never leaves jumped-over elements hidden)
   // -----------------------------------------------------------------------
   const revealItems = Array.from(document.querySelectorAll('.reveal'));
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
